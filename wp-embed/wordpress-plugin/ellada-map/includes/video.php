@@ -1,7 +1,7 @@
 <?php
 /**
  * Βίντεο συνταγής — μικρά κλιπ ανεβασμένα στο site (MP4/WebM).
- * Πεδίο ACF «Βίντεο» στη συνταγή → βίντεο πάνω από την Εκτέλεση (φορτώνει μόνο όταν πατηθεί ▶) + VideoObject στο schema.
+ * Πεδίο ACF «Βίντεο» στη συνταγή → βίντεο κάτω από την Εκτέλεση (φορτώνει μόνο όταν πατηθεί ▶) + VideoObject στο schema.
  * Δεν εμφανίζεται τίποτα αν το πεδίο είναι άδειο.
  *
  * @package ellada-map
@@ -29,7 +29,7 @@ add_action(
 						'library'       => 'all',
 						'mime_types'    => 'mp4,webm',
 						'max_size'      => 60,
-						'instructions'  => 'MP4 ή WebM, ιδανικά 15–60 δευτερόλεπτα και έως ~30 MB. Οριζόντιο ή τετράγωνο. Εμφανίζεται πάνω από την Εκτέλεση.',
+						'instructions'  => 'MP4 ή WebM, ιδανικά 15–60 δευτερόλεπτα και έως ~30 MB. Οριζόντιο ή τετράγωνο. Εμφανίζεται κάτω από την Εκτέλεση.',
 					),
 					array(
 						'key'          => 'field_ellada_video_caption',
@@ -79,7 +79,7 @@ function ellada_recipe_video( $id ) {
 	);
 }
 
-// Πάνω από την Εκτέλεση.
+// Κάτω από την Εκτέλεση (μέσα στη στήλη των βημάτων).
 add_filter(
 	'do_shortcode_tag',
 	function ( $output, $tag, $attr ) {
@@ -104,7 +104,7 @@ add_filter(
 			$js    = true;
 			$html .= '<script>document.addEventListener("click",function(e){var b=e.target.closest(".ellada-rvideo__play");if(!b)return;var v=b.parentNode.querySelector("video");if(v){v.play();}});document.addEventListener("play",function(e){if(e.target.closest&&e.target.closest(".ellada-rvideo"))e.target.closest(".ellada-rvideo").classList.add("is-on");},true);</script>';
 		}
-		return $html . $output;
+		return $output . $html;
 	},
 	100,
 	3
@@ -132,4 +132,28 @@ add_filter(
 	},
 	20,
 	2
+);
+
+// Διάταξη στήλης βημάτων: Εκτέλεση → βίντεο → «Οι σημειώσεις μου»· «Βρήκατε κάποιο λάθος;» ανάμεσα στα Μυστικά/Παραλλαγές και την Ιστορία/Τόπο.
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! is_singular( 'ellada_recipe' ) ) {
+			return;
+		}
+		?>
+		<script>
+		(function () {
+			var steps = document.querySelector('[data-id="recipe-steps"] .elementor-shortcode') || (document.querySelector('#ektelesi') || {}).parentNode;
+			if (steps) {
+				var anchor = steps.querySelector('.ellada-rvideo') || document.querySelector('#ektelesi');
+				document.querySelectorAll('.ellada-notes').forEach(function (n) { if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(n, anchor.nextSibling); anchor = n; } n.classList.add('is-under-steps'); });
+			}
+			var tr = document.querySelector('.ellada-trust'), bento = document.querySelector('.r6-bento'), story = bento && bento.querySelector('.r6-row--story');
+			if (tr && bento) { bento.insertBefore(tr, story || null); tr.classList.add('is-in-bento'); }
+		})();
+		</script>
+		<?php
+	},
+	70
 );
