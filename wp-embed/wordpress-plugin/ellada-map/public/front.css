@@ -2532,3 +2532,14 @@ html body.ellada-ing2 .r6-allergens.ellada-algs { font-size: 13px; }
 	html body.ellada-r6 .r6-box--vars .r6-eyebrow, html body.ellada-olive .r6-box--vars .r6-eyebrow { gap: 8px; font: 800 15px/1.2 "Commissioner", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #5B321D !important; }
 	html body.ellada-r6 .r6-box--vars .r6-eyebrow::before { content: ""; flex: 0 0 20px; width: 20px; height: 20px; background: #D97745; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h13l-3-3M20 17H7l3 3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h13l-3-3M20 17H7l3 3'/%3E%3C/svg%3E") center / contain no-repeat; }
 }
+
+/* ══════════════ Βίντεο συνταγής ══════════════ */
+html body .ellada-rvideo { margin: 0 0 36px; padding: 0; }
+html body .ellada-rvideo__box { position: relative; }
+html body .ellada-rvideo__play { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 76px; height: 76px; padding: 0 0 0 4px !important; border: 0 !important; border-radius: 50% !important; background: #D97745 !important; color: #fff !important; box-shadow: 0 14px 30px -10px rgba(0,0,0,.55); cursor: pointer; transition: transform .15s; }
+html body .ellada-rvideo__play:hover { transform: translate(-50%,-50%) scale(1.07); }
+html body .ellada-rvideo.is-on .ellada-rvideo__play { display: none; }
+html body .ellada-rvideo video { display: block; width: 100%; max-height: 70vh; border-radius: 22px; background: #123C3B; box-shadow: 0 24px 48px -32px rgba(18,60,59,.55); object-fit: cover; }
+html body .ellada-rvideo figcaption { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 700 14px/1.3 "Commissioner", sans-serif; color: #174C4B; }
+html body .ellada-rvideo__i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #D97745; color: #fff; font-size: 11px; padding-left: 2px; box-sizing: border-box; }
+@media print { html body .ellada-rvideo { display: none !important; } }
