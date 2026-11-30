@@ -366,6 +366,10 @@
   `wp-embed/brand/render-svg.js` → PNG με Playwright `--disable-gpu`). Παραδόθηκαν: υπολογιστής 3840×2160 και κινητό 1290×2796 (πετρόλ/κρεμ),
   λογότυπο οριζόντιο + σήμα με διάφανο φόντο (PNG+SVG). Επόμενα αν ζητηθούν: tablet/διπλή οθόνη, χωρίς σλόγκαν, με φωτογραφία φόντο·
   πιθανή αντικατάσταση των μικρών PNG του site (667/668/669) με εκδόσεις από το SVG.
+- **Πακέτο social (30/11, στάλθηκε zip):** `wp-embed/brand/kit` (`python3 logos.py && PW_CHROME=/opt/pw-browsers/chromium node render.cjs` → `out/`, οδηγίες `out/DIAVASE-ME.md`):
+  λογότυπα SVG+PNG (οριζόντιο/κάθετο/κείμενο × gia-skoura/gia-anoixta/leuko/petrol/mavro, σήμα σε 4 + τετράγωνο), YouTube (προφίλ 800, banner 2560×1440 + οδηγός ζώνης,
+  watermark 150, μικρογραφία πρότυπο/παράδειγμα, outro), TikTok/Reels (εξώφυλλο, υπογραφή βίντεο, τελική κάρτα), Instagram (post 4:5, carousel βήμα/μυστικό/τελευταία,
+  story, 7 highlights), Facebook (εξώφυλλο 1640×624, εκδήλωση, post 1200×630), οδηγός ταυτότητας. Παράδειγμα με τη φωτογραφία του Ντάκου (`kit/sample/`).
 - Σε αναμονή: Reach/newsletter.
 
 > Ενημέρωνε τις ενότητες «Πρόοδος» και «Εκκρεμότητες» όταν κάτι ολοκληρώνεται.
