@@ -2554,3 +2554,16 @@ html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento { margin: 0 !important
 html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento .ellada-trust__report { margin: 0; font-size: 15px; color: #343B39; }
 html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento .ellada-trust__report::before { content: "✎"; display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: #D97745; color: #fff; font-size: 14px; vertical-align: middle; }
 html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento a { font-weight: 800; color: #174C4B; }
+
+/* 1.47.4: μεγάλοι τίτλοι στο hero v6 — το πλαίσιο μεγαλώνει αντί να κόβει τον τίτλο από πάνω (π.χ. «Ζακυνθινή χριστουγεννιάτικη κουλούρα») */
+@media screen {
+html body.ellada-r6 .r6-hero__media { display: flex; align-items: flex-end; height: auto; min-height: clamp(380px, 42vw, 560px); }
+html body.ellada-r6 .r6-hero.is-noimg .r6-hero__media { height: auto; min-height: 380px; }
+html body.ellada-r6 .r6-hero__text { position: relative; z-index: 1; left: auto; right: auto; bottom: auto; flex: 1 1 auto; margin: 48px 48px 96px; }
+html body.ellada-r6 .r6-hero__title { overflow-wrap: break-word; hyphens: manual; }
+}
+@media screen and (max-width: 860px) {
+html body.ellada-r6 .r6-hero__media { min-height: 440px; }
+html body.ellada-r6 .r6-hero__text { margin: 40px 18px 34px; }
+html body.ellada-r6 .r6-hero__title { font-size: clamp(38px, 11.5vw, 56px); }
+}
