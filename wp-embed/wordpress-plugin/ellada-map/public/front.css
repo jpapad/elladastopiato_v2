@@ -2567,3 +2567,16 @@ html body.ellada-r6 .r6-hero__media { min-height: 440px; }
 html body.ellada-r6 .r6-hero__text { margin: 40px 18px 34px; }
 html body.ellada-r6 .r6-hero__title { font-size: clamp(38px, 11.5vw, 56px); }
 }
+
+/* 1.47.5: «Σχετικά με τη συνταγή» (με πηγές) μέσα στο bento — σε στήλη, όχι σε μία σειρά· η στήλη του bento δεν ξεπερνά την οθόνη στο κινητό */
+@media screen {
+html body.ellada-r6 .r6-bento { grid-template-columns: minmax(0, 1fr); }
+html body.ellada-r6 .r6-bento > * { min-width: 0; }
+html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento:has(> .ellada-h) { display: block; padding: 24px 28px; }
+html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento > .ellada-h { margin: 0 0 12px; font-size: 22px; line-height: 1.2; color: #174C4B; }
+html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento .ellada-trust__kind { margin: 0 0 6px; color: #343B39; }
+html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento .ellada-trust__h { margin: 14px 0 6px; font-size: 15px; color: #174C4B; }
+html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento .ellada-trust__sources { margin: 0; color: #343B39; }
+html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento > .ellada-h ~ .ellada-trust__report { margin-top: 16px; padding-top: 14px; border-top: 1px solid #E7E2D5; }
+@media (max-width: 860px) { html body.ellada-r6 .r6-bento > .ellada-trust.is-in-bento:has(> .ellada-h) { padding: 20px; } }
+}
