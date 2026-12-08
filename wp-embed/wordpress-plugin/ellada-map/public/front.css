@@ -2607,3 +2607,92 @@ html body.ellada-r6.ellada-tidy .r6-dots { display: flex; justify-content: cente
 html body.ellada-rp.ellada-tidy .r6-story__lead.is-fl::first-letter { font-size: 24pt; margin: 1mm 2mm 0 0; color: #C2602F; }
 html body.ellada-rp.ellada-tidy .r6-dots { display: none; }
 }
+
+/* ═════════ 1.48.0 Αρχική v3: Πρόσφατες + Αφιέρωμα του μήνα (home-v3.php) ═════════ */
+html body .h3x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+html body .h3x-chips a { padding: 10px 16px; border-radius: 999px; border: 1px solid #D7DFD8; background: #FAF8F2; color: #343B39; font-size: 14px; font-weight: 500; text-decoration: none; line-height: 1.2; }
+html body .h3x-chips a:hover { border-color: #174C4B; color: #174C4B; }
+html body .h3x-chips a.is-on { background: #174C4B; border-color: #174C4B; color: #F6F2E9; font-weight: 600; }
+html body .h3x-latest { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); gap: 24px; align-items: stretch; }
+html body .h3x-small { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+html body .h3x-latest a { text-decoration: none; color: inherit; }
+html body .h3x-big { position: relative; border-radius: 24px; overflow: hidden; background: #123C3B; min-height: 560px; }
+html body .h3x-big > a { position: absolute; inset: 0; display: block; }
+html body .h3x-big .h3x-img, html body .h3x-big .ellada-card__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+html body .h3x-big a:hover .h3x-img { transform: scale(1.04); }
+html body .h3x-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,60,59,0) 38%, rgba(18,60,59,.93) 100%); }
+html body .h3x-tags { position: absolute; top: 16px; left: 16px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 1; }
+html body .h3x-new, html body .h3x-reg { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; }
+html body .h3x-new { background: #C2602F; color: #FFFFFF; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+html body .h3x-reg { background: #F6F2E9; color: #174C4B; }
+html body .h3x-bigbody { position: absolute; left: 32px; right: 32px; bottom: 30px; display: flex; flex-direction: column; gap: 10px; color: #F6F2E9; }
+html body .h3x-bigbody .h3x-eyebrow { color: #DDB06C; }
+html body .h3x-bigtitle { margin: 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); line-height: 1; color: #FFFFFF; }
+html body .h3x-desc { font-size: 16px; line-height: 1.5; color: #E7EEEA; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+html body .h3x-bigbody .h3x-meta { color: #D7DFD8; }
+html body .h3x-bigbody .h3x-dots i { border-color: #F6F2E9; }
+html body .h3x-bigbody .h3x-dots i.is-on { background: #F6F2E9; }
+html body .h3x-card > a { display: flex; flex-direction: column; gap: 10px; }
+html body .h3x-media { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: #E7E2D5; }
+html body .h3x-media .h3x-img, html body .h3x-media .ellada-card__placeholder { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+html body .h3x-card a:hover .h3x-img { transform: scale(1.04); }
+html body .h3x-media .h3x-tags { top: 12px; left: 12px; }
+html body .h3x-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #174C4B; }
+html body .h3x-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; color: #343B39; }
+html body .h3x-card a:hover .h3x-title { color: #174C4B; }
+html body .h3x-meta { font-size: 14px; line-height: 1.45; color: #58615E; }
+html body .h3x-dots { display: inline-flex; gap: 3px; margin-left: 4px; vertical-align: middle; }
+html body .h3x-dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #174C4B; }
+html body .h3x-dots i.is-on { background: #174C4B; }
+html body .h3x-latest.is-few .h3x-small { grid-template-columns: 1fr; }
+/* Αφιέρωμα του μήνα */
+html body .h3x-feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; padding: 48px; border-radius: 32px; background: #174C4B; box-shadow: 0 24px 48px rgba(18,60,59,.28); color: #F6F2E9; }
+html body .h3x-feat__body { display: flex; flex-direction: column; gap: 18px; justify-content: center; align-items: flex-start; }
+html body .h3x-feat__eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #DDB06C; }
+html body .h3x-feat__title { margin: 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: clamp(2.4rem, 1.6rem + 2vw, 3.75rem); line-height: .95; }
+html body .h3x-feat__title a { color: #F6F2E9; text-decoration: none; }
+html body .h3x-feat__title a:hover { color: #FFFFFF; }
+html body .h3x-feat__desc { margin: 0; font-size: 17px; line-height: 1.6; color: #D7DFD8; }
+html body .h3x-feat__stats { display: flex; gap: 32px; align-self: stretch; padding: 14px 0; border-top: 1px solid #2C6866; border-bottom: 1px solid #2C6866; }
+html body .h3x-feat__stats b { display: block; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #DDB06C; }
+html body .h3x-feat__stats span { font-size: 13px; color: #D7DFD8; }
+html body .h3x-feat__btn { display: inline-flex; gap: 8px; align-items: center; padding: 15px 24px; border-radius: 999px; background: #D29A48; color: #123C3B; font-size: 15px; font-weight: 700; text-decoration: none; }
+html body .h3x-feat__btn:hover { background: #DDB06C; color: #123C3B; }
+html body .h3x-feat__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 12px; }
+html body .h3x-tile { position: relative; display: block; border-radius: 20px; overflow: hidden; background: #235B59; text-decoration: none; }
+html body .h3x-tile.is-wide { grid-column: span 2; }
+html body .h3x-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+html body .h3x-tile:hover img { transform: scale(1.05); }
+html body .h3x-tile span { position: absolute; left: 10px; bottom: 10px; right: 10px; width: fit-content; max-width: calc(100% - 20px); padding: 6px 12px; border-radius: 999px; background: rgba(18,60,59,.9); color: #F6F2E9; font-size: 13px; font-weight: 600; line-height: 1.25; }
+html body .h3x-tile.is-more { display: flex; align-items: center; justify-content: center; }
+html body .h3x-tile.is-more img { opacity: .3; }
+html body .h3x-tile.is-more b { position: relative; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 32px; color: #F6F2E9; }
+html body .h3x-others { margin-top: 40px; }
+@media (max-width: 1024px) {
+	html body .h3x-latest { grid-template-columns: 1fr; }
+	html body .h3x-big { min-height: 460px; }
+	html body .h3x-feat { grid-template-columns: 1fr; gap: 28px; padding: 32px; }
+}
+@media (max-width: 767px) {
+	html body .h3x-chips { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 20px; padding-bottom: 4px; }
+	html body .h3x-chips a { flex: none; }
+	html body .h3x-big { min-height: 420px; border-radius: 22px; }
+	html body .h3x-bigbody { left: 20px; right: 20px; bottom: 20px; }
+	html body .h3x-desc { font-size: 14px; -webkit-line-clamp: 2; }
+	html body .h3x-small { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -16px; padding: 0 16px 6px 0; }
+	html body .h3x-small .h3x-card { flex: none; width: 72%; max-width: 280px; scroll-snap-align: start; }
+	html body .h3x-title { font-size: 17px; }
+	html body .h3x-meta { font-size: 13px; }
+	html body .h3x-feat { padding: 0; overflow: hidden; border-radius: 26px; display: flex; flex-direction: column-reverse; gap: 0; }
+	html body .h3x-feat__body { padding: 24px 22px 26px; gap: 14px; }
+	html body .h3x-feat__desc { font-size: 15px; }
+	html body .h3x-feat__stats { gap: 24px; }
+	html body .h3x-feat__stats b { font-size: 32px; }
+	html body .h3x-feat__btn { align-self: stretch; justify-content: center; }
+	html body .h3x-feat__tiles { grid-template-rows: 150px 110px; grid-auto-rows: 0; gap: 4px; }
+	html body .h3x-tile { border-radius: 0; }
+	html body .h3x-tile.is-wide { grid-column: span 3; }
+	html body .h3x-tile span { display: none; }
+	html body .h3x-tile.is-wide span { display: block; }
+	html body .h3x-tile.is-more { display: none; }
+}
