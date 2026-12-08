@@ -55,6 +55,11 @@ function ellada_guide_tabs_html( $byreg, $pages, $munis ) {
 	if ( empty( $mini['regions'] ) ) {
 		return '';
 	}
+	$defs = '';
+	foreach ( $mini['regions'] as $name => $d ) {
+		$defs .= '<path id="gtr-' . esc_attr( ellada_gtabs_slug( $name ) ) . '" d="' . esc_attr( $d ) . '"/>';
+	}
+	$defs   = '<svg class="ellada-gtabs__defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>' . $defs . '</defs></svg>';
 	$tabs   = '';
 	$panels = '';
 	$first  = '';
@@ -105,10 +110,11 @@ function ellada_guide_tabs_html( $byreg, $pages, $munis ) {
 		if ( ! $rpaths && ! empty( $mini['regions'][ $region ] ) ) {
 			$rpaths[] = $mini['regions'][ $region ];
 		}
+		// Οι άλλες περιφέρειες στο φόντο: αναφορά (<use>) στα σχήματα που γράφονται μία φορά στο $defs (1.49.3· πριν ×13 → 1,2 MB HTML).
 		$ctx = '';
 		foreach ( $mini['regions'] as $name => $d ) {
 			if ( $name !== $region ) {
-				$ctx .= '<path d="' . esc_attr( $d ) . '"/>';
+				$ctx .= '<use href="#gtr-' . esc_attr( ellada_gtabs_slug( $name ) ) . '"/>';
 			}
 		}
 		$map = sprintf(
@@ -156,7 +162,7 @@ function ellada_guide_tabs_html( $byreg, $pages, $munis ) {
 	}
 
 	$id = 'ellada-gtabs';
-	return '<div class="ellada-gtabs" id="' . $id . '" data-first="' . esc_attr( $first ) . '">'
+	return '<div class="ellada-gtabs" id="' . $id . '" data-first="' . esc_attr( $first ) . '">' . $defs
 		. '<div class="ellada-gtabs__list" role="tablist" aria-label="Οι 13 περιφέρειες" aria-orientation="vertical">' . $tabs . '</div>'
 		. '<div class="ellada-gtabs__panels">' . $panels . '</div></div>'
 		. '<script>(function(){var w=document.getElementById("' . $id . '");if(!w)return;w.classList.add("is-js");'

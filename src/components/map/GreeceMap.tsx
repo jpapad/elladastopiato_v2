@@ -997,7 +997,7 @@ export default function GreeceMap({
                   })}
                 </ComposableMap>
               ) : (
-                <div className="text-white/20 text-sm uppercase tracking-widest animate-pulse">
+                <div className="text-white/60 text-sm uppercase tracking-widest animate-pulse">
                   Φόρτωση δεδομένων...
                 </div>
               )}
@@ -1100,7 +1100,7 @@ export default function GreeceMap({
           {levelHint[level]}
         </p>
         {wpStatus === 'loading' && (
-          <p className="text-white/20 text-[8px] uppercase tracking-[0.3em] animate-pulse">
+          <p className="text-white/60 text-[8px] uppercase tracking-[0.3em] animate-pulse">
             Φόρτωση περιεχομένου…
           </p>
         )}

@@ -857,7 +857,7 @@ html body .ellada-hguide__more {
 }
 html body .ellada-hguide__card:hover .ellada-hguide__more { color: var(--ellada-accent); }
 html body .ellada-hguide__map { display: block; width: 100%; height: auto; max-height: 280px; }
-html body .ellada-hguide__map .is-other path { fill: #235B59; stroke: #174C4B; stroke-width: .6; }
+html body .ellada-hguide__map .is-other, html body .ellada-hguide__map .is-other path { fill: #235B59; stroke: #174C4B; stroke-width: .6; }
 html body .ellada-hguide__map .is-on { fill: var(--ellada-accent); stroke: #174C4B; stroke-width: .6; }
 html body .ellada-hguide__all {
 	display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--ellada-line); border-radius: var(--ellada-radius);
@@ -965,7 +965,7 @@ html body .ellada-ghub__sub {
 }
 html body .ellada-ghub__sub:hover { border-color: var(--ellada-accent); transform: translateY(-1px); color: var(--ellada-ink); }
 html body .ellada-ghub__sub-map { width: 72px; height: auto; }
-html body .ellada-ghub__sub-map .is-other path { fill: #D7DFD8; stroke: #fff; stroke-width: .5; }
+html body .ellada-ghub__sub-map .is-other, html body .ellada-ghub__sub-map .is-other path { fill: #D7DFD8; stroke: #fff; stroke-width: .5; }
 html body .ellada-ghub__sub-map .is-on { fill: var(--ellada-accent); }
 html body .ellada-ghub__sub-eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ellada-muted); }
 html body .ellada-ghub__sub h4 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ellada-ink); }
@@ -1013,7 +1013,7 @@ html body.ellada-guide-v2 .s-loc-hero-in { position: relative; }
 html body .ellada-ghero { font-family: "Commissioner", sans-serif; }
 html body .ellada-ghero__meta { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ellada-accent); }
 html body .ellada-ghero__map { display: block; width: 100%; max-width: 240px; height: auto; margin-top: 20px; }
-html body .ellada-ghero__map .is-other path { fill: #235B59; stroke: #174C4B; stroke-width: .6; }
+html body .ellada-ghero__map .is-other, html body .ellada-ghero__map .is-other path { fill: #235B59; stroke: #174C4B; stroke-width: .6; }
 html body .ellada-ghero__map .is-on { fill: var(--ellada-accent); stroke: #174C4B; stroke-width: .4; }
 @media (min-width: 1025px) {
 	html body.ellada-guide-v2 .s-loc-hero-in { padding-right: 340px; min-height: 260px; }
@@ -1481,7 +1481,7 @@ html body .ellada-gtabs__map {
 	width: 100%; height: auto; aspect-ratio: 1.1; border-radius: 20px;
 	background: radial-gradient(90% 80% at 50% 40%, #1F5A58 0%, var(--ellada-dark, #174C4B) 75%);
 }
-html body .ellada-gtabs__map .is-ctx path { fill: #235B59; stroke: #174C4B; stroke-width: .3; }
+html body .ellada-gtabs__map .is-ctx, html body .ellada-gtabs__map .is-ctx path { fill: #235B59; stroke: #174C4B; stroke-width: .3; }
 html body .ellada-gtabs__map .is-on, html body .ellada-gtabs__map .is-off { stroke: #123C3B; stroke-width: .35; transition: fill .15s; vector-effect: non-scaling-stroke; }
 html body .ellada-gtabs__map .is-on { fill: color-mix(in srgb, #D97745 80%, transparent); }
 html body .ellada-gtabs__map .is-off { fill: #3A7C79; }
@@ -2793,3 +2793,6 @@ html body a.h3r-send:hover { background: #123C3B; color: #F6F2E9; }
 	html body .h3r-soon { flex-direction: column; align-items: stretch; padding: 18px; }
 	html body a.h3r-send { text-align: center; }
 }
+
+/* 1.49.3: axe link-in-text-block — ο σύνδεσμος μέσα στο κείμενο υπογραμμισμένος */
+html body .ellada-myrecipes__empty a { text-decoration: underline; text-underline-offset: 3px; }

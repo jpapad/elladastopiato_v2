@@ -91,15 +91,23 @@ function ellada_guide_mini_svg( $region = '', $pref = '', $class = 'ellada-ghero
 	if ( ! $on && $region ) {
 		$on = $mini['regions'][ $region ] ?? '';
 	}
-	$paths = '';
-	foreach ( $mini['regions'] as $d ) {
-		$paths .= '<path d="' . esc_attr( $d ) . '"/>';
+	// 1.49.3: όλες οι περιφέρειες γράφονται μία φορά ανά σελίδα (κρυφό <defs>) και οι χάρτες τις καλούν με <use>
+	// — το χρώμα έρχεται με κληρονομικότητα από το <g class="is-other"> (CSS ανά χάρτη).
+	static $defs_done = false;
+	$defs = '';
+	if ( ! $defs_done ) {
+		$defs_done = true;
+		$all       = '';
+		foreach ( $mini['regions'] as $d ) {
+			$all .= '<path d="' . esc_attr( $d ) . '"/>';
+		}
+		$defs = '<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><g id="ellada-gmr-all">' . $all . '</g></defs></svg>';
 	}
-	return sprintf(
+	return $defs . sprintf(
 		'<svg class="%1$s" viewBox="%2$s" aria-hidden="true"><g class="is-other">%3$s</g>%4$s</svg>',
 		esc_attr( $class ),
 		esc_attr( $mini['viewBox'] ),
-		$paths,
+		'<use href="#ellada-gmr-all"/>',
 		$on ? '<path class="is-on" d="' . esc_attr( $on ) . '"/>' : ''
 	);
 }
