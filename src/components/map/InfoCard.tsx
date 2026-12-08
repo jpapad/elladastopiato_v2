@@ -62,9 +62,9 @@ export default function InfoCard({ data, onClose, external }: Props) {
           {data.eyebrow}
         </p>
         <h3 className="text-lg font-black leading-tight pr-6">{data.title}</h3>
-        {data.meta && <p className="mt-1 text-[11px] text-white/40">{data.meta}</p>}
+        {data.meta && <p className="mt-1 text-[11px] text-white/75">{data.meta}</p>}
         {data.description && (
-          <p className="mt-2 text-xs leading-relaxed text-white/60 line-clamp-4 whitespace-pre-line">
+          <p className="mt-2 text-xs leading-relaxed text-white/80 line-clamp-4 whitespace-pre-line">
             {data.description}
           </p>
         )}

@@ -51,6 +51,10 @@ function ellada_hc_pairs( $limit = 4 ) {
 	foreach ( $ids as $id ) {
 		$loc   = (int) get_post_meta( $id, 'location', true );
 		$place = $loc ? get_the_title( $loc ) : ( function_exists( 'ellada_recipe_region' ) ? ellada_recipe_region( $id ) : '' );
+		// Δήμος → περιφέρεια (π.χ. «Δήμος Ωραιοκάστρου» → «Κεντρική Μακεδονία»), όπως οι άλλες γραμμές.
+		if ( $loc && 'municipality' === get_post_meta( $loc, 'map_level', true ) && get_post_meta( $loc, 'geo_region', true ) ) {
+			$place = (string) get_post_meta( $loc, 'geo_region', true );
+		}
 		if ( ! $place || isset( $seen[ $place ] ) ) {
 			continue;
 		}

@@ -698,7 +698,7 @@ export default function GreeceMap({
               transition={{ duration: 0.15 }}
               className="text-right max-w-[220px]"
             >
-              <p className="text-white/30 text-[9px] uppercase tracking-widest">{hovered.kind}</p>
+              <p className="text-white/60 text-[9px] uppercase tracking-widest">{hovered.kind}</p>
               <p className="text-white font-bold text-sm leading-tight">{hovered.name}</p>
               {hovered.meta && (
                 <p className="text-orange-500/80 text-[10px] mt-0.5">{hovered.meta}</p>
@@ -715,7 +715,7 @@ export default function GreeceMap({
             type="button"
             onClick={() => goTo(level - 1)}
             aria-label="Πίσω"
-            className="flex items-center gap-1 text-white/40 hover:text-orange-400 transition-colors mr-2"
+            className="flex items-center gap-1 text-white/70 hover:text-orange-400 transition-colors mr-2"
           >
             <ArrowLeft className="w-3 h-3" />
           </button>
@@ -729,7 +729,7 @@ export default function GreeceMap({
               className={`text-xs font-bold uppercase tracking-wider transition-colors ${
                 i === breadcrumbs.length - 1
                   ? 'text-orange-500 cursor-default'
-                  : 'text-white/40 hover:text-white cursor-pointer'
+                  : 'text-white/70 hover:text-white cursor-pointer'
               }`}
             >
               {crumb}

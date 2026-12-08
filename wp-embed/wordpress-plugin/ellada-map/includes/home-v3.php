@@ -247,9 +247,10 @@ function ellada_h3_collections( $orig ) {
 	$show   = array_slice( $photos, 0, 4 );
 	foreach ( $show as $i => $r ) {
 		$tiles .= sprintf(
-			'<a class="h3x-tile%s" href="%s">%s<span>%s</span></a>',
+			'<a class="h3x-tile%s" href="%s" aria-label="%s">%s<span>%s</span></a>',
 			0 === $i ? ' is-wide' : '',
 			esc_url( get_permalink( $r ) ),
+			esc_attr( get_the_title( $r ) ),
 			get_the_post_thumbnail( $r, 'medium_large', array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 860px) 50vw, 360px' ) ),
 			esc_html( get_the_title( $r ) )
 		);
@@ -257,7 +258,7 @@ function ellada_h3_collections( $orig ) {
 	$rest = count( $rids ) - count( $show );
 	if ( $rest > 0 ) {
 		$bg     = isset( $photos[4] ) ? get_the_post_thumbnail( $photos[4], 'medium', array( 'loading' => 'lazy', 'alt' => '' ) ) : '';
-		$tiles .= '<a class="h3x-tile is-more" href="' . $url . '">' . $bg . '<b>+' . $rest . ' ακόμα</b></a>';
+		$tiles .= '<a class="h3x-tile is-more" href="' . $url . '" aria-label="' . esc_attr( sprintf( 'Όλο το αφιέρωμα: %d ακόμα συνταγές', $rest ) ) . '">' . $bg . '<b>+' . $rest . ' ακόμα</b></a>';
 	}
 
 	// Η κεφαλίδα από την αρχική έξοδο (κρατά τον αριθμό της ενότητας).
