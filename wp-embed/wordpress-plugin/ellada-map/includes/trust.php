@@ -105,6 +105,9 @@ function ellada_month_year( $ymd ) {
 }
 
 function ellada_recipe_trust_html( $id ) {
+	if ( function_exists( 'ellada_tidy' ) && ellada_tidy() ) {
+		return ellada_tidy_trust_html( $id );
+	}
 	$kinds = ellada_recipe_kinds();
 	$kind  = (string) get_post_meta( $id, 'recipe_kind', true );
 	$by    = trim( (string) get_post_meta( $id, 'verified_by', true ) );

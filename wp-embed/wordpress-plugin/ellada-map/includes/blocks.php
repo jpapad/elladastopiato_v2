@@ -168,6 +168,11 @@ add_shortcode(
 				$open  = true;
 				continue;
 			}
+			// 1.47.6: ο τίτλος ενότητας μπορεί να είναι στην ίδια γραμμή με το πρώτο υλικό της.
+			if ( $section && $item && function_exists( 'ellada_tidy' ) && ellada_tidy() ) {
+				$html .= ( $open ? '</ul>' : '' ) . sprintf( '<h3 class="ellada-ingredients__group">%s</h3><ul>', esc_html( $section ) );
+				$open  = true;
+			}
 			if ( ! $item ) {
 				continue;
 			}
@@ -180,8 +185,9 @@ add_shortcode(
 			if ( $tools ) {
 				// Κάθε υλικό τσεκάρεται την ώρα του μαγειρέματος· οι ποσότητες αλλάζουν με τις μερίδες.
 				$html .= sprintf(
-					'<li><label><input type="checkbox">%s<span class="ellada-ingredients__item">%s%s</span></label></li>',
+					'<li><label><input type="checkbox">%s%s<span class="ellada-ingredients__item">%s%s</span></label></li>',
 					$qty ? '<span class="ellada-ingredients__qty" data-q="' . esc_attr( $qty ) . '">' . esc_html( $qty ) . '</span>' : '<span class="ellada-ingredients__qty"></span>',
+					$qty && function_exists( 'ellada_tidy' ) && ellada_tidy() ? ' ' : '',
 					esc_html( $item ),
 					$note ? ' <span class="ellada-muted">' . esc_html( $note ) . '</span>' : ''
 				);

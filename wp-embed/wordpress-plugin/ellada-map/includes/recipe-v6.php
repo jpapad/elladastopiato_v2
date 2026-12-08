@@ -74,6 +74,14 @@ function ellada_rv6_var_icon( $line ) {
 /** Χωρίζει «Με φέτα αντί για μυζήθρα.» σε τίτλο + δευτερεύον κείμενο. */
 function ellada_rv6_split( $line ) {
 	$line = rtrim( trim( ltrim( $line, "-•· \t" ) ), '.' );
+	// 1.47.6: «Χωρίς φυτίνη: βάλτε βούτυρο…» → τίτλος πριν την άνω τελεία, το υπόλοιπο από κάτω.
+	if ( function_exists( 'ellada_tidy' ) && ellada_tidy() ) {
+		$c = mb_strpos( $line, ':' );
+		if ( false !== $c && $c >= 3 && $c <= 45 && mb_strlen( $line ) > $c + 2 ) {
+			$rest = trim( mb_substr( $line, $c + 1 ) );
+			return array( trim( mb_substr( $line, 0, $c ) ), $rest );
+		}
+	}
 	foreach ( array( ' αντί για ', ' ή ', ', ', ' για ', ' με ', ' από ' ) as $sep ) {
 		$pos = mb_strpos( $line, $sep, 3 );
 		if ( false !== $pos && $pos < 40 ) {
@@ -98,10 +106,12 @@ function ellada_rv6_bento( $id ) {
 		// Η παράγραφος σπάει σε προτάσεις → αριθμημένες συμβουλές.
 		$sent = array_values( array_filter( array_map( 'trim', preg_split( '/(?<=[.!;])\s+/u', $tips ) ) ) );
 		$lis  = '';
+		$tidy = function_exists( 'ellada_tidy' ) && ellada_tidy();
 		foreach ( array_slice( $sent, 0, 5 ) as $i => $s ) {
-			$lis .= '<li><b>' . ( $i + 1 ) . '</b><span>' . esc_html( $s ) . '</span></li>';
+			$lis .= '<li><b' . ( $tidy ? ' aria-hidden="true"' : '' ) . '>' . ( $i + 1 ) . '</b>' . ( $tidy ? ' ' : '' ) . '<span>' . esc_html( $s ) . '</span></li>';
 		}
-		$top .= '<section class="r6-box r6-box--tips"><h2 class="r6-eyebrow"><span class="r6-box__ico">' . ellada_rv6_icon( 'bulb' ) . '</span>Μυστικά επιτυχίας</h2><ol class="r6-tips">' . $lis . '</ol></section>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		$tag  = $tidy ? 'ul' : 'ol'; // 1.47.6: ο αριθμός είναι ήδη στον κύκλο — χωρίς δεύτερη αρίθμηση λίστας.
+		$top .= '<section class="r6-box r6-box--tips"><h2 class="r6-eyebrow"><span class="r6-box__ico">' . ellada_rv6_icon( 'bulb' ) . '</span>Μυστικά επιτυχίας</h2><' . $tag . ' class="r6-tips">' . $lis . '</' . $tag . '></section>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	if ( $lines ) {
 		$items = '';
@@ -113,7 +123,7 @@ function ellada_rv6_bento( $id ) {
 				'leaf' === $k ? ' is-fast' : '',
 				ellada_rv6_icon( $k ), // phpcs:ignore WordPress.Security.EscapeOutput
 				esc_html( $title ),
-				'' !== $sub ? '<small>' . esc_html( $sub ) . '</small>' : ''
+				'' !== $sub ? ( function_exists( 'ellada_tidy' ) && ellada_tidy() ? ' ' : '' ) . '<small>' . esc_html( $sub ) . '</small>' : ''
 			);
 		}
 		$top .= '<section class="r6-box r6-box--vars"><h2 class="r6-eyebrow">Παραλλαγές &amp; συνοδευτικά</h2><ul class="r6-vars">' . $items . '</ul></section>';
@@ -128,7 +138,12 @@ function ellada_rv6_bento( $id ) {
 		$paras = array_values( array_filter( array_map( 'trim', preg_split( "/\n\s*\n/", $story ) ) ) );
 		$first = array_shift( $paras );
 		$cap   = mb_substr( $first, 0, 1 );
-		$html  = '<p class="r6-story__lead"><span class="r6-drop" aria-hidden="true">' . esc_html( $cap ) . '</span><span class="ellada-sr">' . esc_html( $cap ) . '</span>' . nl2br( esc_html( mb_substr( $first, 1 ) ) ) . '</p>';
+		if ( function_exists( 'ellada_tidy' ) && ellada_tidy() ) {
+			// 1.47.6: αρχικό γράμμα με ::first-letter — το κείμενο μένει ενιαίο («Στην», όχι «Σ Στην»).
+			$html = '<p class="r6-story__lead is-fl">' . nl2br( esc_html( $first ) ) . '</p>';
+		} else {
+			$html = '<p class="r6-story__lead"><span class="r6-drop" aria-hidden="true">' . esc_html( $cap ) . '</span><span class="ellada-sr">' . esc_html( $cap ) . '</span>' . nl2br( esc_html( mb_substr( $first, 1 ) ) ) . '</p>';
+		}
 		foreach ( $paras as $p ) {
 			$html .= '<p>' . nl2br( esc_html( $p ) ) . '</p>';
 		}
@@ -204,9 +219,18 @@ add_action(
 				'Ανά μερίδα' => $kcal ? '≈ ' . $kcal . ' kcal' : '',
 			)
 		);
-		$st = '';
+		$st   = '';
+		$tidy = function_exists( 'ellada_tidy' ) && ellada_tidy();
+		$rest = $tidy && function_exists( 'ellada_rest' ) ? ellada_rest( $id ) : null;
 		foreach ( $stats as $l => $v ) {
-			$st .= '<div><dt>' . esc_html( $l ) . '</dt><dd>' . esc_html( $v ) . '</dd></div>';
+			$extra = '';
+			if ( $tidy && 'Δυσκολία' === $l ) {
+				$extra = ellada_tidy_dots( $diff );
+			}
+			if ( $rest && 'Χρόνος' === $l ) {
+				$extra = '<small class="r6-rest">+ ' . esc_html( ellada_rest_fmt( $rest['min'] ) . ( $rest['label'] ? ' ' . $rest['label'] : ' αναμονή' ) ) . '</small>';
+			}
+			$st .= '<div' . ( $extra ? ' class="has-extra"' : '' ) . '><dt>' . esc_html( $l ) . '</dt><dd>' . esc_html( $v ) . $extra . '</dd></div>';
 		}
 		?>
 		<template id="r6-tpl">

@@ -150,7 +150,8 @@ add_action(
 				document.querySelectorAll('.ellada-notes').forEach(function (n) { if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(n, anchor.nextSibling); anchor = n; } n.classList.add('is-under-steps'); });
 			}
 			var tr = document.querySelector('.ellada-trust'), bento = document.querySelector('.r6-bento'), story = bento && bento.querySelector('.r6-row--story');
-			if (tr && bento) { bento.insertBefore(tr, story || null); tr.classList.add('is-in-bento'); }
+			// 1.47.6 (recipe_tidy): οι Πηγές και το «Βρήκατε λάθος;» πάνε στο τέλος, μετά την Ιστορία και τον Τόπο.
+			if (tr && bento) { bento.insertBefore(tr, tr.classList.contains('is-tidy') ? null : (story || null)); tr.classList.add('is-in-bento'); }
 		})();
 		</script>
 		<?php
