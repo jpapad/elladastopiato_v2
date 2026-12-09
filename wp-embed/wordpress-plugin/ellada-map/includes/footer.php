@@ -107,6 +107,7 @@ function ellada_footer_legal_html() {
 			'politiki-aporritou' => 'Απόρρητο & cookies',
 			'oroi-xrisis'        => 'Όροι χρήσης',
 			'dilosi-prosvasimotitas' => 'Προσβασιμότητα',
+			'piges-fotografion'  => 'Πηγές φωτογραφιών',
 		) as $slug => $label
 	) {
 		$id = ellada_footer_page( $slug );
