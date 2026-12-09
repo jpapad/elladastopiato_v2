@@ -82,7 +82,7 @@ add_shortcode(
 		$items = ellada_photo_sources_items();
 		$cid   = function_exists( 'ellada_footer_page' ) ? ellada_footer_page( 'epikoinonia' ) : 0;
 		$curl  = $cid ? add_query_arg( 'thema', 'lathos', get_permalink( $cid ) ) : home_url( '/' );
-		$h     = '<div class="ellada-psrc"><p class="ellada-psrc__intro">Για τις φωτογραφίες των περιοχών χρησιμοποιούμε έργα φωτογράφων από το <a href="https://commons.wikimedia.org/" rel="nofollow">Wikimedia Commons</a>, με ελεύθερες άδειες Creative Commons. Εδώ θα βρείτε για καθεμία τον δημιουργό, την άδεια και το πρωτότυπο αρχείο. Τις φωτογραφίες τις έχουμε περικόψει και προσαρμόσει σε μέγεθος· στο site εμφανίζονται και με χρωματική επικάλυψη.</p>';
+		$h     = '<div class="ellada-psrc"><p class="ellada-psrc__intro">Για τις φωτογραφίες των περιοχών χρησιμοποιούμε έργα φωτογράφων από το <a href="https://commons.wikimedia.org/" rel="nofollow">Wikimedia Commons</a>, με ελεύθερες άδειες Creative Commons. Εδώ θα βρείτε για καθεμία τον δημιουργό, την άδεια και το πρωτότυπο αρχείο. Τις φωτογραφίες τις έχουμε περικόψει και προσαρμόσει σε μέγεθος· στο site εμφανίζονται και με χρωματική επικάλυψη. Οι προσαρμοσμένες εκδοχές τους διατίθενται με την ίδια άδεια με το πρωτότυπο.</p>';
 		if ( $items ) {
 			$h .= '<ul class="ellada-psrc__list">';
 			foreach ( $items as $it ) {
