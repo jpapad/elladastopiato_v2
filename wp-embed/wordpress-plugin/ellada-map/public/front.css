@@ -3431,3 +3431,82 @@ html body .r5-nb.is-all { background: #174C4B; }
 }
 html body .r5-glance dd.is-long { font-size: 22px; overflow-wrap: break-word; }
 @media (max-width: 1024px) { html body .r5-glance dd.is-long { font-size: 19px; } html body .r5-muni .r5-pref__name { font-size: 17px; } }
+
+/* ═══ 1.59.0 Σελίδες με πλήρη οδηγό σε v5 (full_v5 · includes/full-v5.php) ═══ */
+html body .f5-badge { display: inline-block; margin-right: 10px; padding: 3px 9px; border-radius: 999px; background: var(--r5-g); color: var(--r5-pd); letter-spacing: .1em; }
+html body .f5-nav { padding-top: 40px; }
+html body .f5-nav ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+html body .f5-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: #FAF8F2; border: 1px solid #E7E2D5; font-size: 14px; font-weight: 800; color: var(--r5-p); text-decoration: none; }
+html body .f5-nav a:hover { background: var(--r5-p); border-color: var(--r5-p); color: #F6F2E9; }
+html body .f5-guide { padding-top: 56px; }
+html body .f5-guide__grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+html body .f5-text p { margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: #343B39; }
+html body .f5-text p:first-child::first-letter { float: left; margin: 6px 10px 0 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 64px; line-height: .8; color: #C2602F; }
+html body .f5-fix { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #E7E2D5; font-size: 14px; color: #58615E; }
+html body .f5-fix a { color: var(--r5-p); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+html body .f5-why { position: sticky; top: 110px; padding: 30px 30px 26px; border-radius: 24px; background: var(--r5-p); background-color: #174C4B; color: #F6F2E9; box-shadow: 0 22px 50px rgba(18, 60, 59, .25); }
+html body .f5-why__h { margin: 8px 0 18px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 34px; line-height: 1; color: #F6F2E9; }
+html body .f5-why__list { margin: 0; padding: 0; list-style: none; counter-reset: f5w; display: flex; flex-direction: column; gap: 14px; }
+html body .f5-why__list li { counter-increment: f5w; display: flex; gap: 14px; font-size: 15px; line-height: 1.5; color: #E8EDE9; }
+html body .f5-why__list li::before { content: counter(f5w); flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--r5-g); color: var(--r5-pd); font-weight: 800; font-size: 14px; }
+html body .f5-best { display: flex; flex-direction: column; gap: 4px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid #2C6866; font-size: 16px; font-weight: 800; color: #F6F2E9; }
+html body .f5-best span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--r5-g); }
+html body .r5-head__note { font-size: 13px; color: #58615E; }
+html body .f5-dishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+html body .f5-dish > a, html body .f5-dish > div { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 20px 18px; border-radius: 18px; background: #FAF8F2; border: 1px solid #E7E2D5; color: #343B39; text-decoration: none; transition: box-shadow .25s, transform .25s; }
+html body .f5-dish.has-recipe > a { border-color: #E8B48F; background: #FFF9F2; }
+html body .f5-dish > a:hover { box-shadow: 0 14px 30px rgba(23, 76, 75, .14); transform: translateY(-2px); }
+html body .f5-dish__i { font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 15px; color: var(--r5-g); }
+html body .f5-dish__n { font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--r5-p); }
+html body .f5-dish__d { font-size: 14px; line-height: 1.5; color: #58615E; }
+html body .f5-dish__r { margin-top: auto; padding-top: 6px; font-style: normal; font-size: 14px; font-weight: 800; color: #A8461A; }
+html body .f5-h3 { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: var(--r5-p); }
+html body .f5-h3 span { font-size: 15px; font-weight: 600; color: #58615E; }
+html body .f5-prods { margin-top: 40px; }
+html body .f5-prods ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+html body .f5-prods li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px dashed #D3CBB8; }
+html body .f5-prods strong { font-size: 15px; color: #343B39; }
+html body .f5-prods li span { font-size: 13px; color: #58615E; text-align: right; }
+html body .f5-when { margin-top: 88px; }
+html body .f5-cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+html body .f5-cal__i { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: #FAF8F2; border-top: 6px solid #A8AD78; }
+html body .f5-cal__i.is-winter { border-top-color: #2C6866; }
+html body .f5-cal__i.is-summer { border-top-color: #D29A48; }
+html body .f5-cal__i.is-autumn { border-top-color: #C2602F; }
+html body .f5-cal__i.is-now { box-shadow: 0 0 0 2px var(--r5-p), 0 14px 30px rgba(23, 76, 75, .16); }
+html body .f5-cal__s { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1; color: var(--r5-p); }
+html body .f5-cal__now { padding: 3px 8px; border-radius: 999px; background: var(--r5-p); color: #F6F2E9; font-family: "Commissioner", sans-serif; font-size: 11px; letter-spacing: .08em; }
+html body .f5-cal__w { font-size: 14px; line-height: 1.55; color: #343B39; }
+html body .f5-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+html body .f5-how__c p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: #343B39; }
+html body .f5-tips { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+html body .f5-tips li { position: relative; padding: 12px 14px 12px 44px; border-radius: 14px; background: #FAF8F2; font-size: 15px; line-height: 1.5; color: #343B39; }
+html body .f5-tips li::before { content: ""; position: absolute; left: 14px; top: 15px; width: 18px; height: 18px; border-radius: 50%; background: var(--r5-g); }
+html body .f5-tips li::after { content: ""; position: absolute; left: 19px; top: 20px; width: 8px; height: 4px; border: solid var(--r5-pd); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+@media (max-width: 1024px) {
+	html body .f5-nav { padding-top: 28px; }
+	html body .f5-nav ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+	html body .f5-nav a { white-space: nowrap; min-height: 36px; padding: 6px 14px; }
+	html body .f5-guide { padding-top: 40px; }
+	html body .f5-guide__grid { grid-template-columns: 1fr; gap: 28px; }
+	html body .f5-text p { font-size: 16px; }
+	html body .f5-why { position: static; padding: 24px 20px; }
+	html body .f5-dishes { grid-template-columns: 1fr 1fr; gap: 10px; }
+	html body .f5-dish > a, html body .f5-dish > div { padding: 14px; }
+	html body .f5-dish__n { font-size: 16px; }
+	html body .f5-dish__d { font-size: 13px; }
+	html body .f5-prods ul { grid-template-columns: 1fr; }
+	html body .f5-when { margin-top: 56px; }
+	html body .f5-cal { grid-template-columns: 1fr 1fr; gap: 10px; }
+	html body .f5-cal__i { padding: 14px; }
+	html body .f5-cal__s { font-size: 20px; flex-wrap: wrap; }
+	html body .f5-how { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+}
+@media (max-width: 560px) {
+	html body .f5-dish__d { font-size: 12.5px; }
+	html body .f5-cal { grid-template-columns: 1fr; }
+}
+@media (min-width: 1025px) {
+	html body .f5-dish:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+	html body .r5-prefs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
