@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Ελλάδα στο Πιάτο — Διαδραστικός Χάρτης
  * Description:       Διαδραστικός χάρτης (Περιφέρειες → Νομοί → Δήμοι → Τοπικά Σημεία) με δεδομένα από το WordPress REST API και ACF Pro. Widget Elementor «Χάρτης Ελλάδας», shortcode [ellada_map] και ρυθμίσεις στο Ρυθμίσεις → Χάρτης Ελλάδας.
- * Version:           1.49.4
+ * Version:           1.50.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Ελλάδα στο Πιάτο
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ELLADA_MAP_VERSION', '1.49.4' );
+define( 'ELLADA_MAP_VERSION', '1.50.1' );
 define( 'ELLADA_MAP_FILE', __FILE__ );
 define( 'ELLADA_MAP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ELLADA_MAP_OPTION', 'ellada_map_settings' );
@@ -67,6 +67,7 @@ require_once ELLADA_MAP_DIR . 'includes/recipe-tidy.php';
 require_once ELLADA_MAP_DIR . 'includes/home-v3.php';
 require_once ELLADA_MAP_DIR . 'includes/home-v3b.php';
 require_once ELLADA_MAP_DIR . 'includes/schema-lists.php';
+require_once ELLADA_MAP_DIR . 'includes/home-feat.php';
 
 /* ═════════════════════ Ρυθμίσεις ═════════════════════ */
 

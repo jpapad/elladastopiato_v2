@@ -19,6 +19,13 @@ const ELLADA_HOME_RECIPE_STATS_MIN = 20;
 /* ═════════════════════ Συνταγή της εβδομάδας ═════════════════════ */
 
 function ellada_featured_recipe_id() {
+	// 1.50.0: αυτόματη αλλαγή κάθε Δευτέρα (home-feat.php).
+	if ( function_exists( 'ellada_feat_v2' ) && ellada_feat_v2() ) {
+		$auto = ellada_feat_auto_id();
+		if ( $auto ) {
+			return $auto;
+		}
+	}
 	$id = (int) get_option( 'ellada_featured_recipe' );
 	if ( $id && 'ellada_recipe' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
 		return $id;
