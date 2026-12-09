@@ -78,6 +78,11 @@
 - **Σχέδια 9/12 (μόνο πρόταση, όχι live):** νομός (Έβρος), δήμος (Σουφλίου), πόλη/χωριό (Σουφλί) στον καμβά W9m2otmh66hbC6NfvpTdR9 (γεννήτριες: `wp-embed/design/odigos/*.py`). Ιδέες: πετρόλ hero με χάρτη
   δήμων/οικισμών (κουκκίδες ανά πληθυσμό, από `assets/geo/municipalities.json` + `ellada_guide_places()`), «Οι μεγαλύτεροι τόποι» με μπάρες, λίστα οικισμών με φίλτρα, «Κοντά στο…» με χλμ., συνταγές περιφέρειας ως εφεδρεία.
   Σελίδες οικισμών δεν υπάρχουν ακόμα (12.456 τόποι)· εισαγωγές νομού/δήμου είναι προς έγκριση.
+- **ellada-map 1.58.1 LIVE 9/12** (backups έως 1.58.0) + flags **`area_v5`** (νομοί/δήμοι) και **`place_v5`** (οικισμοί) **ΑΝΟΙΧΤΑ** (backup option `ellada_features_backup_2026_12_09_area`·
+  προβολή `?ellada_demo=area5` / `?ellada_demo=place5&oikismos=<id>`· επαναφορά = κλείσιμο των flags). `includes/area-v5.php` (ίδιος μηχανισμός με region-v5, prio 8, `body.ellada-r5`), μόνο σελίδες **χωρίς `guide_intro`**:
+  νομός = hero με χάρτη δήμων (links) + «Στην περιφέρεια», glance, πρόοδος, κάρτες δήμων με χάρτη + chips οικισμών, «Οι μεγαλύτεροι τόποι» (μπάρες), συνταγές, «Δίπλα σας»·
+  δήμος = χάρτης με κουκκίδες οικισμών ανά πληθυσμό, φίλτρα/αναζήτηση στο `#topoi`, λίστες ανά είδος, γειτονικοί δήμοι· οικισμός = σελίδα δήμου με `?oikismos=<id>` (**noindex**,
+  links μόνο από τη λίστα), Google Maps, κάρτα «Ξέρετε τον τόπο;» → ?thema=topos/syntagi, «Κοντά εδώ» (6, χλμ.), συνταγές. Εισαγωγές γενικές. Αστικοί δήμοι Αθήνας/Θεσσαλονίκης χωρίς λίστα οικισμών. axe 0.
 - **ellada-map 1.57.2 LIVE 9/12** (backups έως 1.57.1) + flag **`region_v5`** **ΑΝΟΙΧΤΟ** (προβολή `?ellada_demo=region5`· επαναφορά = κλείσιμο του flag)· σχέδιο: Claude Design W9m2otmh66hbC6NfvpTdR9, πίνακες «Περιφέρεια (σε εξέλιξη)».
   `includes/region-v5.php`: **σελίδα περιφέρειας χωρίς `guide_intro`** (οι 12 εκτός Κρήτης). Το `[ellada_guide_hero]` (template 118) τυπώνει όλη τη σελίδα, τα crumbs/location_guide/guide/cards area/area_map
   επιστρέφουν '' και `body.ellada-r5` κρύβει loc-title (`.s-loc-title`, atomic)/lead/guide/recipes/points/map. Hero: `cover_image` σε όλο το πλάτος + τίτλος («… <span>& …</span>»), εισαγωγή (`ellada_r5_lead`: εγκεκριμένη μόνο για ΑΜΘ,

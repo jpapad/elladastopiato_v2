@@ -3324,3 +3324,110 @@ html body .r5-nb__n { font-family: "Fira Sans Extra Condensed", "Commissioner", 
 	html body .r5-hero__img, html body .r5-hero::before, html body .r5-hero__map, html body .r5-btns, html body .r5-nbs { display: none; }
 	html body .r5-hero { color: #174C4B; background: none; min-height: 0; }
 }
+
+/* ═══ 1.58.0 Νομός / δήμος / οικισμός v5 (area_v5, place_v5 · includes/area-v5.php) ═══ */
+html body .r5-hero.is-petrol { min-height: 0; background: radial-gradient(120% 90% at 85% 10%, #235B59 0%, #174C4B 45%, #123C3B 100%); background-color: #174C4B; }
+html body .r5-hero.is-petrol::before { background: repeating-linear-gradient(0deg, rgba(246, 242, 233, .05) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(246, 242, 233, .05) 0 1px, transparent 1px 22px); }
+html body .r5-hero.is-petrol .r5-hero__in { min-height: 560px; }
+html body .r5--pref .r5-hero__map, html body .r5--muni .r5-hero__map, html body .r5--place .r5-hero__map { flex-basis: 460px; }
+html body .r5-hero__map > .r5-map { max-height: 420px; width: auto; max-width: 100%; margin: 0 auto; }
+html body .r5-hero__ctx { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #DCD6C8; font-size: 13px; font-weight: 800; color: #174C4B; text-decoration: none; }
+html body .r5-hero__ctx > span:first-child { flex: 0 0 64px; }
+html body .r5-hero__ctx:hover { color: #A8461A; }
+html body .r5-coords { margin: 6px 0 0; font-size: 12px; color: #58615E; text-align: center; }
+html body .r5-map .r5-dot-pl { fill: #123C3B; fill-opacity: .85; stroke: #F6F2E9; stroke-width: .25; }
+html body .r5-map .r5-me { fill: #123C3B; stroke: #F6F2E9; stroke-width: .6; }
+html body .r5-map .r5-me-halo { fill: #D29A48; fill-opacity: .35; }
+html body .r5-map .r5-dot-l { font-family: "Commissioner", sans-serif; font-weight: 800; fill: #123C3B; paint-order: stroke; stroke: rgba(246, 242, 233, .85); stroke-width: .9px; }
+html body .r5-map .r5-dot-l.is-me { font-size: 1.35em; }
+html body .r5-note { margin: -10px 0 22px; font-size: 13px; color: #58615E; }
+html body #topoi .r5-note, html body #konta .r5-note { margin: 14px 0 0; }
+html body .r5-head__note { font-size: 13px; color: #58615E; margin-bottom: 4px; }
+
+/* δήμοι του νομού */
+html body .r5-prefs.is-munis { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+html body .r5-pref__map.is-small { display: flex; justify-content: center; }
+html body .r5-pref__map.is-small .r5-map { width: auto; max-width: 100%; height: 130px; }
+html body .r5-pref__k { margin-bottom: -8px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #A8461A; }
+html body .r5-muni .r5-pref__name { font-size: 20px; overflow-wrap: break-word; }
+html body .r5-pref__meta { font-size: 13px; color: #58615E; }
+html body .r5-chip.is-static { z-index: 0; }
+html body .r5-chip.is-static:hover { background: #F6F2E9; border-color: #E7E2D5; color: #343B39; }
+
+/* οι μεγαλύτεροι τόποι */
+html body .r5-top { margin: 0; padding: 8px 24px; list-style: none; border-radius: 20px; background: #FAF8F2; border: 1px solid #E7E2D5; }
+html body .r5-top li + li { border-top: 1px solid #E7E2D5; }
+html body .r5-top a { display: grid; grid-template-columns: 28px 230px 1fr 110px; gap: 16px; align-items: center; padding: 14px 8px; color: #343B39; text-decoration: none; }
+html body .r5-top a:hover strong { color: #A8461A; }
+html body .r5-top__i { font-weight: 800; color: #A8461A; }
+html body .r5-top__n { display: flex; flex-direction: column; }
+html body .r5-top__n strong { font-size: 16px; color: #174C4B; }
+html body .r5-top__n span { font-size: 12px; color: #58615E; }
+html body .r5-top__bar { height: 10px; border-radius: 6px; background: #EEF1EC; }
+html body .r5-top__bar span { display: block; height: 10px; border-radius: 6px; background: #D97745; }
+html body .r5-top__p { text-align: right; font-size: 14px; font-weight: 700; color: #174C4B; }
+
+/* οι τόποι του δήμου */
+html body .r5-filts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+html body .r5-filt { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #E7E2D5; background: #FAF8F2; color: #174C4B; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+html body .r5-filt span { color: #A8461A; }
+html body .r5-filt.is-on { background: #174C4B; border-color: #174C4B; color: #F6F2E9; }
+html body .r5-filt.is-on span { color: #D29A48; }
+html body .r5-filt:focus-visible { outline: 3px solid #D29A48; outline-offset: 2px; }
+html body .r5-find { flex: 1 1 220px; }
+html body .r5-find input { width: 100%; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid #CFC7B5; background: #FAF8F2; font: inherit; font-size: 14px; color: #343B39; }
+html body .r5-grps { display: flex; flex-direction: column; gap: 22px; }
+html body .r5-grp[hidden], html body .r5-pls li[hidden] { display: none !important; }
+html body .r5-grp__h { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #174C4B; }
+html body .r5-grp__h span { color: #A8461A; }
+html body .r5-pls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+html body .r5-pls a, html body .r5-pls .r5-pl { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 12px; background: #FAF8F2; border: 1px solid #E7E2D5; color: #174C4B; text-decoration: none; }
+html body .r5-pls a:hover { border-color: #174C4B; }
+html body .r5-pls strong { font-size: 15px; }
+html body .r5-pls span span, html body .r5-pls a > span { font-size: 12px; color: #58615E; white-space: nowrap; }
+html body .r5-empty { margin: 0; font-size: 14px; color: #58615E; }
+
+/* οικισμός */
+html body .r5-ask { display: flex; gap: 32px; align-items: center; padding: 30px 34px; border-radius: 22px; background: #174C4B; color: #F6F2E9; }
+html body .r5-ask > div:first-child { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+html body .r5-ask p:not(.r5-eyebrow) { margin: 0; font-size: 15px; line-height: 1.55; color: #B9CBC6; }
+html body .r5-ask__btns { flex: 0 0 300px; display: flex; flex-direction: column; gap: 10px; }
+html body .r5-ask__btns .r5-btn { justify-content: center; }
+html body .r5-nears { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+html body .r5-near { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; background: #FAF8F2; border: 1px solid #E7E2D5; color: #343B39; text-decoration: none; }
+html body .r5-near:hover { border-color: #174C4B; }
+html body .r5-near__d { font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 30px; line-height: 1; color: #C2602F; }
+html body .r5-near__d span { font-size: 16px; }
+html body .r5-near strong { font-size: 16px; color: #174C4B; }
+html body .r5-near > span:last-child { font-size: 12px; color: #58615E; }
+html body .r5-nb.is-map { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #FAF8F2; border: 1px solid #E7E2D5; color: #174C4B; }
+html body .r5-nb.is-map::after { display: none; }
+html body .r5-nb__map { flex: 0 0 110px; display: flex; justify-content: center; padding: 6px; border-radius: 12px; background: #EEF1EC; }
+html body .r5-nb__map .r5-map { width: auto; max-width: 100%; max-height: 150px; }
+html body .r5-nb__t { display: flex; flex-direction: column; gap: 4px; }
+html body .r5-nb.is-map .r5-nb__s { color: #58615E; }
+html body .r5-nb.is-map .r5-nb__n { color: #174C4B; font-size: 24px; }
+html body .r5-nb.is-all { background: #174C4B; }
+
+@media (max-width: 1024px) {
+	html body .r5-hero.is-petrol .r5-hero__in { min-height: 0; }
+	html body .r5-hero__map > .r5-map { max-height: 320px; }
+	html body .r5-prefs.is-munis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	html body .r5-pref__map.is-small .r5-map { height: 100px; }
+	html body .r5-muni .r5-pref__name { font-size: 20px; }
+	html body .r5-top { padding: 4px 14px; }
+	html body .r5-top a { grid-template-columns: 22px 1fr auto; gap: 8px; padding: 12px 2px; }
+	html body .r5-top__bar { display: none; }
+	html body .r5-pls { grid-template-columns: 1fr 1fr; }
+	html body .r5-pls a, html body .r5-pls .r5-pl { padding: 9px 10px; }
+	html body .r5-pls strong { font-size: 14px; }
+	html body .r5-ask { flex-direction: column; align-items: stretch; gap: 16px; padding: 22px 18px; }
+	html body .r5-ask__btns { flex: none; }
+	html body .r5-nears { grid-template-columns: 1fr 1fr; }
+	html body .r5-recs.is-3 { grid-template-columns: 1fr; }
+	html body .r5-nb.is-map { height: 120px; }
+	html body .r5-nb__map { flex-basis: 76px; }
+	html body .r5-nb__map .r5-map { max-height: 90px; }
+}
+html body .r5-glance dd.is-long { font-size: 22px; overflow-wrap: break-word; }
+@media (max-width: 1024px) { html body .r5-glance dd.is-long { font-size: 19px; } html body .r5-muni .r5-pref__name { font-size: 17px; } }
