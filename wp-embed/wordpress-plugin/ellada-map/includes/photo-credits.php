@@ -102,3 +102,15 @@ add_shortcode(
 		return $h;
 	}
 );
+
+/* Περιγραφή για τη σελίδα «Πηγές φωτογραφιών» (1.60.0). */
+add_filter(
+	'ellada_meta_data',
+	function ( $data ) {
+		if ( is_page( 'piges-fotografion' ) && empty( $data['description'] ) ) {
+			$data['description'] = 'Από πού είναι οι φωτογραφίες τόπων του site: δημιουργός, άδεια χρήσης και σύνδεσμος στο πρωτότυπο αρχείο για κάθε εικόνα.';
+		}
+		return $data;
+	},
+	20
+);

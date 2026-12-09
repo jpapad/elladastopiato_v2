@@ -16,7 +16,24 @@ defined( 'ABSPATH' ) || exit;
 
 /* ═════════════════════ Διακόπτες λειτουργιών ═════════════════════ */
 
+/**
+ * Λειτουργίες που έχουν γίνει μόνιμες (1.60.0): ισχύουν πάντα, ανεξάρτητα από το option `ellada_features`.
+ * Το option μένει όπως είναι (αν γυρίσει παλιότερη έκδοση του plugin, όλα δουλεύουν όπως πριν).
+ * Διακόπτες μένουν μόνο για: xmas (εποχικό), lost (κλειστό), region_v5 / area_v5 / place_v5 / full_v5 (νέα, 9/12).
+ */
+function ellada_features_permanent() {
+	return array(
+		'recipe_tools', 'guide', 'recipe_v2', 'guide_v2', 'guide_v3', 'recipe_v3', 'trust', 'map_v2', 'recipes_v4',
+		'footer_v2', 'home_closing', 'menu_v2', 'contact_v3', 'a11y_v1', 'read_aloud', 'accounts', 'accounts_v2', 'acct_header',
+		'acct_v3', 'recipe_v5', 'recipe_v6', 'recipe_print', 'share_v2', 'r6_olive', 'ing_v2', 'recipe_tidy', 'home_v3',
+		'home_v3b', 'seo_titles', 'feat_v2', 'home_v4', 'guide_v4',
+	);
+}
+
 function ellada_feature( $name ) {
+	if ( in_array( $name, ellada_features_permanent(), true ) ) {
+		return true;
+	}
 	$on = (array) get_option( 'ellada_features', array() );
 	if ( ! empty( $on[ $name ] ) ) {
 		return true;

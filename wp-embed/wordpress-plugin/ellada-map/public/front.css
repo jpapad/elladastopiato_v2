@@ -1185,69 +1185,6 @@ html body .ellada-lost__cta { margin-top: 24px; }
 @media (max-width: 600px) { html body .ellada-testimony blockquote, html body .ellada-testimony figcaption { padding-left: 0; margin-left: 0; } html body .ellada-testimony blockquote::before { position: static; display: block; height: 28px; } }
 html body .screen-reader-text { border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute !important; width: 1px; word-wrap: normal !important; }
 
-/* ═════ Επικοινωνία v2 (body.ellada-cv2): σύγχρονη φόρμα ═════ */
-html body.ellada-cv2 .ellada-contact-form .elementor-form { --cv2-r: 14px; --cv2-field: color-mix(in srgb, var(--ellada-line) 70%, #fff); }
-html body.ellada-cv2 .ecv2-head { width: 100%; margin: 0 0 22px; }
-html body.ellada-cv2 .ecv2-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ellada-accent-deep); }
-html body.ellada-cv2 .ecv2-title { margin: 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: clamp(28px, 3vw, 36px); line-height: 1; text-transform: uppercase; color: var(--ellada-ink); }
-html body.ellada-cv2 .ecv2-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ellada-muted); }
-html body.ellada-cv2 .ellada-contact-form .ecv2-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
-html body.ellada-cv2 .ecv2-topics { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
-html body.ellada-cv2 .ecv2-topics legend { padding: 0; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--ellada-ink); }
-html body.ellada-cv2 .ecv2-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-html body.ellada-cv2 .ecv2-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px; border-radius: 999px; border: 1.5px solid var(--ellada-line); background: var(--ellada-surface); color: var(--ellada-ink); font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; user-select: none; }
-html body.ellada-cv2 .ecv2-chip input { position: absolute; opacity: 0; pointer-events: none; }
-html body.ellada-cv2 .ecv2-chip__i { display: flex; color: var(--ellada-accent-deep); line-height: 0; }
-html body.ellada-cv2 .ecv2-chip__i svg { width: 18px; height: 18px; }
-html body.ellada-cv2 .ecv2-chip:hover { border-color: color-mix(in srgb, var(--ellada-ink) 35%, transparent); }
-html body.ellada-cv2 .ecv2-chip:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--ellada-accent) 45%, transparent); outline-offset: 2px; }
-html body.ellada-cv2 .ecv2-chip.is-on { background: var(--ellada-dark); border-color: var(--ellada-dark); color: #fff; }
-html body.ellada-cv2 .ecv2-chip.is-on .ecv2-chip__i { color: var(--ellada-accent); }
-
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group { margin-bottom: 16px; }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-label { margin-bottom: 7px; font-size: 13px; font-weight: 700; color: var(--ellada-ink); }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group .elementor-field-textual {
-	min-height: 52px; padding: 14px 16px; border-radius: var(--cv2-r) !important; border: 1.5px solid transparent !important; background: var(--cv2-field) !important;
-	font-size: 16px; line-height: 1.45; color: var(--ellada-ink); box-shadow: none; transition: border-color .15s, background-color .15s, box-shadow .15s;
-}
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group .elementor-field-textual::placeholder { color: color-mix(in srgb, var(--ellada-muted) 75%, transparent); }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group .elementor-field-textual:hover { border-color: var(--ellada-line) !important; }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group .elementor-field-textual:focus { outline: none; background: var(--ellada-surface) !important; border-color: var(--ellada-dark) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ellada-accent) 22%, transparent); }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group .elementor-field-textual.ecv2-touched:invalid { border-color: #c0392b !important; background: #fdf3f2 !important; }
-html body.ellada-cv2 .ellada-contact-form textarea.elementor-field-textual { min-height: 150px; resize: vertical; }
-html body.ellada-cv2 .ecv2-hint { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; font-size: 12.5px; line-height: 1.45; color: var(--ellada-muted); }
-html body.ellada-cv2 .ecv2-count { flex: none; font-variant-numeric: tabular-nums; }
-
-html body.ellada-cv2 .ellada-contact-form .elementor-field-type-acceptance { margin-top: 4px; }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-type-acceptance input[type="checkbox"] {
-	appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 7px; border: 1.5px solid var(--ellada-line); background: var(--ellada-surface); cursor: pointer; display: grid; place-items: center;
-}
-html body.ellada-cv2 .ellada-contact-form .elementor-field-type-acceptance input[type="checkbox"]::after { content: ""; width: 10px; height: 6px; border: 2.2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-type-acceptance input[type="checkbox"]:checked { background: var(--ellada-dark); border-color: var(--ellada-dark); }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-type-acceptance input[type="checkbox"]:checked::after { opacity: 1; }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-type-acceptance input[type="checkbox"]:focus-visible { outline: 3px solid color-mix(in srgb, var(--ellada-accent) 45%, transparent); outline-offset: 2px; }
-html body.ellada-cv2 .ellada-contact-form .elementor-field-group-note { display: none; }
-
-html body.ellada-cv2 .ellada-contact-form .e-form__buttons .elementor-button {
-	display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; border-radius: 999px; border: 0;
-	font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: filter .15s, transform .15s;
-}
-html body.ellada-cv2 .ellada-contact-form .e-form__buttons .elementor-button:hover { filter: brightness(.94); }
-html body.ellada-cv2 .ellada-contact-form .e-form__buttons .elementor-button:active { transform: translateY(1px); }
-html body.ellada-cv2 .ellada-contact-form .elementor-button-content-wrapper { display: inline-flex; align-items: center; gap: 10px; }
-html body.ellada-cv2 .ellada-contact-form .ecv2-arrow { transition: transform .2s; }
-html body.ellada-cv2 .ellada-contact-form .elementor-button:hover .ecv2-arrow { transform: translateX(3px); }
-html body.ellada-cv2 .ellada-contact-form .elementor-form-waiting .elementor-button { opacity: .7; pointer-events: none; }
-html body.ellada-cv2 .ellada-contact-form .elementor-message { margin-top: 16px; padding: 14px 16px 14px 46px; border-radius: var(--cv2-r); font-size: 15px; line-height: 1.45; position: relative; }
-html body.ellada-cv2 .ellada-contact-form .elementor-message::before { position: absolute; left: 16px; top: 14px; }
-html body.ellada-cv2 .ellada-contact-form .elementor-message-success { background: color-mix(in srgb, #2e7d32 10%, #fff); color: #1f5e22; }
-html body.ellada-cv2 .ellada-contact-form .elementor-message-danger { background: #fdf3f2; color: #9b2c1f; }
-@media (max-width: 600px) {
-	html body.ellada-cv2 .ecv2-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-right: -16px; scrollbar-width: none; }
-	html body.ellada-cv2 .ecv2-chip { flex: none; }
-	html body.ellada-cv2 .ellada-contact-form .e-form__buttons .elementor-button { font-size: 14px; letter-spacing: .04em; padding-left: 16px; padding-right: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { html body.ellada-cv2 .ellada-contact-form * { transition: none !important; } }
 
 /* Κουμπί «Βρείτε συνταγή»: χωρίς το ροζ περίγραμμα των προεπιλογών του Elementor. */
 html body .ellada-finder__btn { border-color: transparent; }
@@ -1405,112 +1342,6 @@ html body .ellada-rv4cta__btn:hover { transform: translateX(3px); }
 /* Δοκιμή φόντου μόνο στη σελίδα Συνταγές (22/11): #F0E5D9 αντί για #F6F2E9 (πριν: #F3EFE5) */
 html body.ellada-rv4 { background-color: #F0E5D9 !important; }
 
-/* ══════════════ Οδηγός: οι 13 περιφέρειες ως tabs (includes/guide-tabs.php) ══════════════ */
-html body .ellada-ghub__sec.is-tabs { background: #E7E2D5; }
-html body .ellada-gtabs { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 28px; align-items: start; font-family: "Commissioner", sans-serif; }
-html body .ellada-gtabs:not(.is-js) { grid-template-columns: 1fr; }
-html body .ellada-gtabs:not(.is-js) .ellada-gtabs__list { display: none; }
-html body .ellada-gtabs:not(.is-js) .ellada-gtabs__panels { display: grid; gap: 24px; }
-html body .ellada-gtabs__list { display: grid; gap: 8px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; overflow-x: hidden; padding: 4px 8px 4px 4px; scrollbar-width: thin; }
-html body .ellada-gtabs__tab {
-	display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 14px 10px 10px !important; text-align: left; cursor: pointer;
-	border-radius: 16px !important; border: 1px solid var(--ellada-line, #D7DFD8) !important; background: #FAF8F2 !important; color: var(--ellada-ink, #343B39) !important;
-	font: inherit; text-transform: none !important; letter-spacing: normal !important; white-space: normal !important;
-	transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; position: relative;
-}
-html body .ellada-gtabs__tab:hover { border-color: var(--ellada-accent, #D29A48) !important; }
-html body .ellada-gtabs__tab:focus-visible { outline: 3px solid var(--ellada-accent, #D29A48); outline-offset: 2px; }
-html body .ellada-gtabs__tab[aria-selected="true"] {
-	background: var(--ellada-dark, #174C4B) !important; border-color: var(--ellada-dark, #174C4B) !important; color: #F6F2E9 !important;
-	box-shadow: 0 16px 30px -18px rgba(8,30,29,.7); transform: none;
-}
-html body .ellada-gtabs__img {
-	flex: 0 0 56px; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; display: grid; place-items: center;
-	background: var(--ellada-dark, #174C4B);
-}
-html body .ellada-gtabs__tab[aria-selected="true"] .ellada-gtabs__img { background: #123C3B; }
-html body .ellada-gtabs__photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-html body .ellada-gtabs__thumb { width: 88%; height: 88%; }
-html body .ellada-gtabs__thumb .is-on { fill: #D97745; stroke: none; }
-html body .ellada-gtabs__thumb .is-off { fill: #4A8F8B; stroke: none; }
-html body .ellada-gtabs__txt { display: grid; gap: 3px; min-width: 0; }
-html body .ellada-gtabs__name { font-weight: 800; font-size: 15px; line-height: 1.25; padding-right: 10px; }
-html body .ellada-gtabs__sum { font-size: 12px; color: var(--ellada-muted, #58615E); }
-html body .ellada-gtabs__tab[aria-selected="true"] .ellada-gtabs__sum { color: #A9BDB8; }
-html body .ellada-gtabs__dot { position: absolute; top: 10px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #D97745; }
-
-html body .ellada-gtabs__panel {
-	display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 36px; border-radius: 28px;
-	background: #E7E2D5; border: 1px solid #DAD3C2; box-shadow: 0 34px 70px -30px rgba(8,30,29,.55), 0 14px 28px -16px rgba(8,30,29,.35);
-	animation: ellada-gtabs-in .35s ease;
-}
-html body .ellada-gtabs__panel[hidden] { display: none; }
-@keyframes ellada-gtabs-in { from { opacity: 0; transform: translateY(8px); } }
-html body .ellada-gtabs__eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #C2602F; }
-html body .ellada-gtabs__eyebrow span { color: var(--ellada-dark, #174C4B); }
-html body .ellada-gtabs__title {
-	margin: 0 0 12px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase;
-	font-size: clamp(32px, 3.4vw, 48px); line-height: .95; color: var(--ellada-dark, #174C4B);
-}
-html body .ellada-gtabs__lead { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: var(--ellada-muted, #58615E); }
-html body .ellada-gtabs__stats { display: flex; gap: 28px; margin: 0 0 18px; }
-html body .ellada-gtabs__stats dt { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ellada-muted, #58615E); }
-html body .ellada-gtabs__stats dd { margin: 2px 0 0; font-family: "Fira Sans Extra Condensed", sans-serif; font-weight: 800; font-size: 34px; line-height: 1; color: var(--ellada-dark, #174C4B); }
-html body .ellada-gtabs__cta {
-	display: inline-flex; gap: 10px; margin: 0 0 22px; padding: 13px 22px; border-radius: 999px; background: var(--ellada-dark, #174C4B);
-	color: #F6F2E9 !important; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: transform .15s;
-}
-html body .ellada-gtabs__cta:hover { transform: translateX(3px); }
-html body .ellada-gtabs__prefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-html body .ellada-gtabs__prefs a, html body .ellada-gtabs__prefs li > span {
-	display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; background: #F6F2E9;
-	color: var(--ellada-ink, #343B39); text-decoration: none; transition: background .15s;
-}
-html body .ellada-gtabs__prefs li.is-on a { background: rgba(217,119,69,.12); }
-html body .ellada-gtabs__prefs a:hover { background: #EDE6D6; }
-html body .ellada-gtabs__prefs li.is-on a:hover { background: rgba(217,119,69,.22); }
-html body .ellada-gtabs__pname { font-weight: 700; }
-html body .ellada-gtabs__pmeta { margin-left: auto; font-size: 12px; color: var(--ellada-muted, #58615E); white-space: nowrap; }
-html body .ellada-gtabs__arr { color: var(--ellada-dark, #174C4B); transition: transform .15s; }
-html body .ellada-gtabs__prefs a:hover .ellada-gtabs__arr { transform: translateX(3px); }
-
-html body .ellada-gtabs__visual { display: flex; flex-direction: column; gap: 14px; }
-html body .ellada-gtabs__cover { margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; }
-html body .ellada-gtabs__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-html body .ellada-gtabs__map {
-	width: 100%; height: auto; aspect-ratio: 1.1; border-radius: 20px;
-	background: radial-gradient(90% 80% at 50% 40%, #1F5A58 0%, var(--ellada-dark, #174C4B) 75%);
-}
-html body .ellada-gtabs__map .is-ctx, html body .ellada-gtabs__map .is-ctx path { fill: #235B59; stroke: #174C4B; stroke-width: .3; }
-html body .ellada-gtabs__map .is-on, html body .ellada-gtabs__map .is-off { stroke: #123C3B; stroke-width: .35; transition: fill .15s; vector-effect: non-scaling-stroke; }
-html body .ellada-gtabs__map .is-on { fill: color-mix(in srgb, #D97745 80%, transparent); }
-html body .ellada-gtabs__map .is-off { fill: #3A7C79; }
-html body .ellada-gtabs__map a:hover .is-on { fill: #E39468; }
-html body .ellada-gtabs__map a:hover .is-off { fill: #4A8F8B; }
-html body .ellada-gtabs__legend { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ellada-muted, #58615E); }
-html body .ellada-gtabs__legend span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-html body .ellada-gtabs__legend .is-on { background: #D97745; }
-html body .ellada-gtabs__legend .is-off { background: #3A7C79; margin-left: 10px; }
-
-@media (max-width: 1100px) {
-	html body .ellada-gtabs__panel { grid-template-columns: 1fr; }
-	html body .ellada-gtabs__visual { order: -1; }
-	html body .ellada-gtabs__map { max-height: 360px; aspect-ratio: auto; }
-}
-@media (max-width: 860px) {
-	html body .ellada-gtabs { grid-template-columns: 1fr; gap: 16px; }
-	html body .ellada-gtabs__list {
-		position: static; max-height: none; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
-		margin: 0 -20px; padding: 4px 20px 10px; scrollbar-width: none;
-	}
-	html body .ellada-gtabs__list::-webkit-scrollbar { display: none; }
-	html body .ellada-gtabs__tab { flex: 0 0 auto; width: auto; scroll-snap-align: center; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 10px 12px !important; min-width: 118px; max-width: 150px; }
-	html body .ellada-gtabs__tab:hover { transform: none; }
-	html body .ellada-gtabs__img { flex-basis: 64px; width: 64px; height: 64px; }
-	html body .ellada-gtabs__name { font-size: 13px; }
-	html body .ellada-gtabs__sum { display: none; }
-	html body .ellada-gtabs__panel { padding: 22px 18px; border-radius: 22px; gap: 20px; }
-}
 
 /* ══════════════ Footer v2 (includes/footer-v2.php· body.ellada-fv2) ══════════════ */
 html body.ellada-fv2 [data-elementor-type="footer"] { display: none !important; }
@@ -1798,7 +1629,6 @@ html body .ecv3-err { display: block; margin-top: 2px; font-size: 13px; font-wei
 html body .ecv3-check .ecv3-err { flex-basis: 100%; margin-left: 30px; }
 html body .ecv3-check:has(.ecv3-err) { flex-wrap: wrap; }
 
-html body.ellada-a11y .ellada-gtabs__pmeta { color: #4A524F !important; }
 /* Το σβήσιμο της κορδέλας να μη θαμπώνει το κουμπί παύσης */
 html body .ellada-hc__ticker {
 	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 calc(100% - 90px), transparent calc(100% - 46px), #000 calc(100% - 46px));
@@ -3510,3 +3340,33 @@ html body .f5-tips li::after { content: ""; position: absolute; left: 19px; top:
 	html body .f5-dish:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 	html body .r5-prefs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ═══ 1.60.0 Πιο σύντομο κινητό (includes/mobile-tidy.php) ═══ */
+@media screen and (max-width: 767px) {
+	html body.ellada-r6 .r6-box.m-fold .m-fold__in { max-height: 200px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+	html body.ellada-r6 .r6-box.m-fold.is-open .m-fold__in { max-height: none; -webkit-mask-image: none; mask-image: none; }
+	html body.ellada-r6 .r6-box .m-fold__in { display: grid; gap: 16px; }
+	html body .m-fold__btn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #174C4B; background: #FAF8F2; color: #174C4B; font: 800 14px/1 "Commissioner", sans-serif; cursor: pointer; }
+	html body .m-fold__btn::after { content: "↓"; }
+	html body .r6-box.is-open .m-fold__btn::after { content: "↑"; }
+	/* «Δείτε ακόμα»: οριζόντια λωρίδα */
+	html body .elementor-element-recipe-related .ellada-cards { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+	html body .elementor-element-recipe-related .ellada-card { scroll-snap-align: start; }
+}
+@media screen and (max-width: 600px) {
+	/* Λίστες συνταγών: μικρή φωτογραφία αριστερά */
+	html body.ellada-rv4 .ellada-cards { gap: 14px; }
+	html body.ellada-rv4 .ellada-card .ellada-card__link { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 14px; align-items: center; }
+	html body.ellada-rv4 .ellada-card .ellada-card__media { aspect-ratio: 1 / 1; border-radius: 14px; }
+	html body.ellada-rv4 .ellada-card .ellada-card__body { padding: 0; }
+	html body.ellada-rv4 .ellada-card .ellada-card__region, html body.ellada-rv4 .ellada-card .ellada-card__badge, html body.ellada-rv4 .ellada-card .xm-rib { display: none; }
+	html body.ellada-rv4 .ellada-card .ellada-card__title { font-size: 17px; line-height: 1.25; }
+	html body.ellada-rv4 .ellada-card .ellada-card__fav { top: 6px; left: 6px; right: auto; width: 32px; height: 32px; }
+	html body.ellada-rv4 .ellada-card .ellada-card__desc { display: none; }
+}
+@media screen and (max-width: 1024px) {
+	/* Οι κατηγορίες κυλούν μέσα στη μπάρα· δεν «φουσκώνουν» το πλάτος της σελίδας στο κινητό */
+	html body .ellada-rv4bar, html body .ellada-rv4bar .ellada-rfilters, html body .ellada-rv4bar .ellada-rfilters > * { min-width: 0; max-width: 100%; }
+	html body .ellada-rv4bar .ellada-rfilters__cats { margin-right: 0; }
+}
+@media print { html body .m-fold__btn { display: none !important; } html body .m-fold__in { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; } }

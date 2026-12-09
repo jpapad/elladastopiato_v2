@@ -51,7 +51,7 @@ export default function InfoCard({ data, onClose, external }: Props) {
         type="button"
         onClick={onClose}
         aria-label="Κλείσιμο"
-        className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--ellada-map-card-btn,rgba(0,0,0,0.6))] text-white/60 hover:text-white transition-colors"
+        className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--ellada-map-card-btn,rgba(0,0,0,0.6))] text-white/80 hover:text-white transition-colors"
       >
         <X className="h-3.5 w-3.5" />
       </button>

@@ -232,3 +232,50 @@ add_filter(
 		return $classes;
 	}
 );
+
+/* ═════════════ 1.60.0: κοινά για όλες τις σελίδες τόπων v5 (r5 / a5 / f5) ═════════════ */
+
+/** Είναι η σελίδα τόπου σε μορφή v5; */
+function ellada_v5_page( $id = 0 ) {
+	$id = $id ? (int) $id : (int) get_queried_object_id();
+	if ( ! $id || 'ellada_location' !== get_post_type( $id ) ) {
+		return false;
+	}
+	return ellada_f5_on( $id ) || ( function_exists( 'ellada_r5_on' ) && ellada_r5_on( $id ) ) || ( function_exists( 'ellada_a5_mode' ) && '' !== ellada_a5_mode( $id ) );
+}
+
+/* Ένα H1: ο (κρυμμένος) τίτλος του template γίνεται απλή παράγραφος — το H1 είναι στο hero της v5. */
+add_filter(
+	'elementor/frontend/the_content',
+	function ( $content ) {
+		if ( ! is_singular( 'ellada_location' ) || false === strpos( $content, 's-loc-title' ) || ! ellada_v5_page() ) {
+			return $content;
+		}
+		return preg_replace( '#<h1\b([^>]*\bs-loc-title\b[^>]*)>(.*?)</h1>#s', '<p$1 hidden>$2</p>', $content );
+	},
+	99
+);
+
+/* Προφόρτωση της φωτογραφίας του hero (πλήρης οδηγός, νομοί/δήμοι με φωτογραφία). Οι περιφέρειες χωρίς κείμενο έχουν δική τους. */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! is_singular( 'ellada_location' ) ) {
+			return;
+		}
+		$id = get_queried_object_id();
+		if ( function_exists( 'ellada_r5_on' ) && ellada_r5_on( $id ) ) {
+			return;
+		}
+		if ( ! ellada_f5_on( $id ) && ! ( function_exists( 'ellada_a5_mode' ) && in_array( ellada_a5_mode( $id ), array( 'prefecture', 'municipality' ), true ) ) ) {
+			return;
+		}
+		$cover = (int) get_post_meta( $id, 'cover_image', true );
+		$src   = $cover ? wp_get_attachment_image_src( $cover, 'full' ) : false;
+		if ( $src ) {
+			$set = wp_get_attachment_image_srcset( $cover, 'full' );
+			printf( '<link rel="preload" as="image" href="%s"%s fetchpriority="high">' . "\n", esc_url( $src[0] ), $set ? ' imagesrcset="' . esc_attr( $set ) . '" imagesizes="100vw"' : '' );
+		}
+	},
+	2
+);

@@ -218,8 +218,7 @@ add_shortcode(
 				$rid ? '<a class="ellada-gall__more" href="' . esc_url( get_permalink( $rid ) ) . '">Η περιφέρεια ' . esc_html( $region ) . ' <span aria-hidden="true">→</span></a>' : ''
 			);
 		}
-		// Νέα μορφή: tabs με εικόνα ανά περιφέρεια (includes/guide-tabs.php, λειτουργία «guide_tabs»).
-		$tabs = function_exists( 'ellada_guide_tabs_on' ) && ellada_guide_tabs_on() ? ellada_guide_tabs_html( $byreg, $pages, $munis ) : '';
+		$tabs = ''; // τα tabs (guide_tabs) αφαιρέθηκαν στην 1.60.0· το /odigos/ είναι η v4
 		$html .= '<section class="ellada-ghub__sec is-alt' . ( $tabs ? ' is-tabs' : '' ) . '"><div class="ellada-ghub__wrap"><p class="ellada-ghub__eyebrow is-dark">Όλοι οι τόποι</p><h2 class="ellada-ghub__h">Οι 13<br><strong>περιφέρειες</strong></h2>'
 			. ( $tabs ? $tabs : '<div class="ellada-gall">' . $all . '</div>' ) . '</div></section>';
 

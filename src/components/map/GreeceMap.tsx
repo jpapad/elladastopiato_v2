@@ -634,7 +634,7 @@ export default function GreeceMap({
         className="bg-[var(--ellada-bg,#174c4b)] border border-white/5 p-8 flex items-center justify-center min-h-[var(--ellada-h-m)] sm:min-h-[var(--ellada-h)]"
         style={sizeVars}
       >
-        <p className="text-white/40 text-xs uppercase tracking-widest text-center">
+        <p className="text-white/75 text-xs uppercase tracking-widest text-center">
           Δεν φορτώθηκαν τα γεωγραφικά δεδομένα
           <br />
           <span className="text-white/20 normal-case tracking-normal">{geoError}</span>
@@ -698,7 +698,7 @@ export default function GreeceMap({
               transition={{ duration: 0.15 }}
               className="text-right max-w-[220px]"
             >
-              <p className="text-white/60 text-[9px] uppercase tracking-widest">{hovered.kind}</p>
+              <p className="text-white/75 text-[9px] uppercase tracking-widest">{hovered.kind}</p>
               <p className="text-white font-bold text-sm leading-tight">{hovered.name}</p>
               {hovered.meta && (
                 <p className="text-orange-500/80 text-[10px] mt-0.5">{hovered.meta}</p>
@@ -997,7 +997,7 @@ export default function GreeceMap({
                   })}
                 </ComposableMap>
               ) : (
-                <div className="text-white/60 text-sm uppercase tracking-widest animate-pulse">
+                <div className="text-white/80 text-sm uppercase tracking-widest">
                   Φόρτωση δεδομένων...
                 </div>
               )}
@@ -1068,7 +1068,7 @@ export default function GreeceMap({
                   className={`text-[10px] px-2 py-1 rounded-full border transition-all ${
                     p.id === selectedPointId
                       ? 'border-orange-500 text-orange-400'
-                      : 'border-white/10 text-white/50 hover:border-orange-500/50 hover:text-orange-400'
+                      : 'border-white/10 text-white/75 hover:border-orange-500/50 hover:text-orange-400'
                   }`}
                 >
                   {p.title}
@@ -1100,7 +1100,7 @@ export default function GreeceMap({
           {levelHint[level]}
         </p>
         {wpStatus === 'loading' && (
-          <p className="text-white/60 text-[8px] uppercase tracking-[0.3em] animate-pulse">
+          <p className="text-white/80 text-[8px] uppercase tracking-[0.3em]">
             Φόρτωση περιεχομένου…
           </p>
         )}

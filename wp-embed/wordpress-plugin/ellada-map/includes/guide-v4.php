@@ -208,3 +208,57 @@ add_filter(
 	10,
 	2
 );
+
+/* Δομημένα δεδομένα για το /odigos/ (1.60.0): CollectionPage + ItemList των 13 περιφερειών + BreadcrumbList. */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! is_page() || ! ellada_guide_v4() ) {
+			return;
+		}
+		$post = get_queried_object();
+		if ( ! $post || false === strpos( (string) $post->post_content, '[ellada_guide_hub2' ) || ! function_exists( 'ellada_guide_pages' ) ) {
+			return;
+		}
+		$items = array();
+		$pos   = 0;
+		foreach ( ellada_map_region_names() as $region ) {
+			$rid = ellada_guide_pages()['region'][ $region ] ?? 0;
+			if ( ! $rid ) {
+				continue;
+			}
+			$items[] = array(
+				'@type'    => 'ListItem',
+				'position' => ++$pos,
+				'url'      => get_permalink( $rid ),
+				'name'     => get_the_title( $rid ),
+			);
+		}
+		$url   = get_permalink( $post );
+		$graph = array(
+			array(
+				'@type'       => 'CollectionPage',
+				'@id'         => $url . '#page',
+				'url'         => $url,
+				'name'        => get_the_title( $post ),
+				'description' => 'Ο γαστρονομικός και ταξιδιωτικός οδηγός της Ελλάδας: 13 περιφέρειες, νομοί, δήμοι και τα πιάτα τους.',
+				'inLanguage'  => 'el',
+				'mainEntity'  => array(
+					'@type'           => 'ItemList',
+					'name'            => 'Οι 13 περιφέρειες',
+					'numberOfItems'   => count( $items ),
+					'itemListElement' => $items,
+				),
+			),
+			array(
+				'@type'           => 'BreadcrumbList',
+				'itemListElement' => array(
+					array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Αρχική', 'item' => home_url( '/' ) ),
+					array( '@type' => 'ListItem', 'position' => 2, 'name' => get_the_title( $post ), 'item' => $url ),
+				),
+			),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+	},
+	20
+);
