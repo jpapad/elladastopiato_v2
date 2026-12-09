@@ -3150,3 +3150,177 @@ html body .g4-pill .g4-ps { display: none; }
 	html body .g4-pill .g4-pl { display: none; }
 	html body .g4-pill .g4-ps { display: inline; }
 }
+
+/* ═══ 1.57.0 Σελίδα περιφέρειας v5 (region_v5, includes/region-v5.php) ═══ */
+html body.ellada-r5 .elementor-element-loc-crumbs, html body.ellada-r5 .elementor-element-loc-title, html body.ellada-r5 .elementor-element-loc-lead,
+html body.ellada-r5 .elementor-element-loc-guide, html body.ellada-r5 .elementor-element-loc-recipes, html body.ellada-r5 .elementor-element-loc-points,
+html body.ellada-r5 .elementor-element-loc-map, html body.ellada-r5 .s-loc-title, html body.ellada-r5 .s-loc-lead, html body.ellada-r5 [data-id="loc-title"], html body.ellada-r5 [data-id="loc-lead"] { display: none !important; }
+html body.ellada-r5 .elementor-element-loc-hero, html body.ellada-r5 .elementor-element-loc-hero-in, html body.ellada-r5 .elementor-element-loc-ghero {
+	display: block !important; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+}
+html body .r5 { --r5-p: #174C4B; --r5-pd: #123C3B; --r5-g: #D29A48; --r5-t: #D97745; --r5-tx: #A8461A; font-family: "Commissioner", sans-serif; color: #343B39; background: #F6F2E9; }
+html body .r5 *, html body .r5 *::before, html body .r5 *::after { box-sizing: border-box; }
+html body .r5-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+html body .r5-eyebrow { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--r5-tx); }
+html body .r5-eyebrow.is-gold { color: var(--r5-g); }
+html body .r5-h { margin: 10px 0 26px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 1.8rem + 2vw, 3.5rem); line-height: .92; color: var(--r5-p); }
+html body .r5-h span { color: var(--r5-g); }
+html body .r5-h span.is-terra { color: #C2602F; }
+html body .r5-h.is-light { color: #F6F2E9; margin: 8px 0 0; font-size: clamp(1.8rem, 1.5rem + 1vw, 2.4rem); }
+html body .r5-sec { padding-top: 88px; }
+html body .r5-sec.is-sand { background: #E7E2D5; margin-top: 96px; padding: 80px 0 88px; }
+html body .r5-last { padding-bottom: 96px; }
+html body .r5-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 26px; }
+html body .r5-head .r5-h { margin-bottom: 0; }
+html body .r5-all { font-size: 15px; font-weight: 800; color: var(--r5-p); }
+
+/* Hero */
+html body .r5-hero { position: relative; min-height: 640px; overflow: hidden; background: var(--r5-pd); color: #F6F2E9; isolation: isolate; }
+html body .r5-hero__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+html body .r5-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 60, 59, .95) 0%, rgba(18, 60, 59, .8) 42%, rgba(18, 60, 59, .18) 76%), linear-gradient(180deg, rgba(18, 60, 59, 0) 58%, rgba(18, 60, 59, .75) 100%); }
+html body .r5-hero__in { display: flex; gap: 48px; align-items: center; padding-top: 44px; padding-bottom: 150px; }
+html body .r5-hero__text { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+html body .r5-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: #D7DFD8; }
+html body .r5-crumbs li + li::before { content: "›"; margin-right: 6px; }
+html body .r5-crumbs a { color: #D7DFD8; text-decoration: underline; text-underline-offset: 3px; }
+html body .r5-crumbs [aria-current] { color: #F6F2E9; font-weight: 700; }
+html body .r5-title { margin: 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(2.9rem, 1.6rem + 4.4vw, 5.5rem); line-height: .9; color: #F6F2E9; }
+html body .r5-title span { color: var(--r5-g); }
+html body .r5-lead { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #E8EDE9; }
+html body .r5-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+html body .r5-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 15px; text-decoration: none; }
+html body .r5-btn.is-gold { background: var(--r5-g); color: var(--r5-pd); }
+html body .r5-btn.is-gold:hover { background: #DDB06C; color: var(--r5-pd); }
+html body .r5-btn.is-line { border: 1.5px solid rgba(246, 242, 233, .6); color: #F6F2E9; }
+html body .r5-btn.is-line:hover { background: rgba(246, 242, 233, .12); color: #F6F2E9; }
+html body .r5-hero__map { flex: 0 0 440px; padding: 18px 22px 14px; border-radius: 24px; background: rgba(246, 242, 233, .93); box-shadow: 0 24px 60px rgba(11, 30, 29, .4); }
+html body .r5-hero__map .r5-eyebrow { font-size: 11px; margin-bottom: 6px; }
+html body .r5-map { display: block; width: 100%; height: auto; }
+html body .r5-map.is-hero .is-on path { fill: var(--r5-t); fill-opacity: .9; stroke: #F6F2E9; stroke-width: .45; transition: fill-opacity .2s, fill .2s; }
+html body .r5-map.is-hero a:hover path, html body .r5-map.is-hero a:focus path { fill: #C2602F; fill-opacity: 1; }
+html body .r5-map.is-hero a:focus { outline: none; }
+html body .r5-map.is-hero a:focus-visible path { stroke: var(--r5-pd); stroke-width: 1.2; }
+html body .r5-labels text { font-family: "Commissioner", sans-serif; font-weight: 800; fill: var(--r5-pd); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(246, 242, 233, .55); stroke-width: .25px; }
+html body .r5-map .is-off path { fill: #D7DFD8; stroke: #FAF8F2; stroke-width: .45; }
+html body .r5-map:not(.is-hero) .is-on path { fill: var(--r5-t); stroke: #F6F2E9; stroke-width: .5; }
+html body .r5-credit { position: absolute; left: max(24px, calc((100% - 1200px) / 2 + 24px)); bottom: 112px; margin: 0; font-size: 11px; color: rgba(246, 242, 233, .82); }
+html body .r5-credit a { color: inherit; }
+
+/* Με μια ματιά */
+html body .r5-glance { position: relative; margin-top: -84px; }
+html body .r5-glance dl { display: flex; gap: 24px; margin: 0; padding: 26px 32px; border-radius: 22px; background: #FAF8F2; box-shadow: 0 18px 44px rgba(23, 76, 75, .16); }
+html body .r5-glance dl > div { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+html body .r5-glance dl > div + div { border-left: 1px solid #E7E2D5; padding-left: 24px; }
+html body .r5-glance dt { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #58615E; }
+html body .r5-glance dd { margin: 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--r5-p); }
+
+/* Πρόοδος */
+html body .r5-prog-sec { padding-top: 64px; }
+html body .r5-prog { display: flex; flex-direction: column; gap: 22px; padding: 32px 36px; border-radius: 24px; background: var(--r5-p); color: #F6F2E9; }
+html body .r5-prog__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
+html body .r5-prog__link { color: var(--r5-g); font-weight: 800; font-size: 14px; text-decoration: none; }
+html body .r5-prog__link:hover { color: #DDB06C; text-decoration: underline; }
+html body .r5-steps { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
+html body .r5-steps li { flex: 1; display: flex; gap: 12px; align-items: flex-start; }
+html body .r5-steps li > span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; }
+html body .r5-steps strong { font-size: 15px; color: #F6F2E9; }
+html body .r5-steps li > span:nth-child(2) > span { font-size: 13px; color: #B9CBC6; }
+html body .r5-steps a { color: var(--r5-g); }
+html body .r5-dot { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+html body .is-done .r5-dot { background: var(--r5-g); }
+html body .is-done .r5-dot::before { content: ""; width: 12px; height: 7px; border: solid var(--r5-pd); border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+html body .is-now .r5-dot { border: 2px dashed var(--r5-g); }
+html body .is-now .r5-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--r5-g); }
+html body .r5-bar { height: 6px; border-radius: 6px; background: #235B59; }
+html body .r5-bar span { display: block; height: 6px; border-radius: 6px; background: var(--r5-g); }
+
+/* Νομοί */
+html body .r5-prefs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+html body .r5-pref { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 20px; border-radius: 20px; background: #FAF8F2; border: 1px solid #E7E2D5; box-shadow: 0 8px 22px rgba(23, 76, 75, .06); transition: box-shadow .25s, transform .25s; }
+html body .r5-pref:hover { box-shadow: 0 16px 34px rgba(23, 76, 75, .14); transform: translateY(-2px); }
+html body .r5-pref__map { border-radius: 14px; background: #EEF1EC; padding: 10px 12px; }
+html body .r5-pref__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+html body .r5-pref__name { margin: 0; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--r5-p); }
+html body .r5-pref__link { color: inherit; text-decoration: none; }
+html body .r5-pref__link::before { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+html body .r5-pref__link:focus-visible { outline: none; }
+html body .r5-pref__link:focus-visible::before { outline: 3px solid var(--r5-g); outline-offset: 2px; }
+html body .r5-pref__n { font-size: 13px; font-weight: 700; color: var(--r5-tx); white-space: nowrap; }
+html body .r5-pref__ml { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+html body .r5-pref__ml-l { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #58615E; margin-right: 2px; }
+html body .r5-chip { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; border-radius: 999px; background: #F6F2E9; border: 1px solid #E7E2D5; font-size: 12px; font-weight: 700; color: #343B39; text-decoration: none; }
+html body .r5-chip:hover { background: var(--r5-p); border-color: var(--r5-p); color: #F6F2E9; }
+
+/* Συνταγές */
+html body .r5-recs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+html body .r5-rec { position: relative; display: flex; flex-direction: column; background: #FAF8F2; border-radius: 20px; overflow: hidden; text-decoration: none; color: #343B39; box-shadow: 0 10px 26px rgba(23, 76, 75, .10); transition: box-shadow .25s, transform .25s; }
+html body .r5-rec:hover { box-shadow: 0 18px 36px rgba(23, 76, 75, .18); transform: translateY(-2px); }
+html body .r5-rec__top { position: relative; display: block; height: 210px; overflow: hidden; background: var(--r5-p); }
+html body .r5-rec__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+html body .r5-rec:hover .r5-rec__img { transform: scale(1.04); }
+html body .r5-rec__ph { display: grid; place-items: center; height: 100%; }
+html body .r5-rec__ph .r5-map { width: 62%; }
+html body .r5-rec__ph .is-off path { fill: #2C6866; stroke: var(--r5-p); }
+html body .r5-rec__tag { position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; background: #F6F2E9; color: var(--r5-tx); font-size: 12px; font-weight: 800; }
+html body .r5-rec__body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+html body .r5-rec__p { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--r5-tx); }
+html body .r5-rec__t { font-size: 18px; font-weight: 800; color: var(--r5-p); line-height: 1.25; }
+html body .r5-rec__m { font-size: 13px; color: #58615E; }
+html body .r5-rec.is-send { justify-content: center; gap: 10px; padding: 24px; background: transparent; border: 1.5px dashed #B5AA92; box-shadow: none; min-height: 200px; }
+html body .r5-rec__ico { font-size: 28px; }
+
+/* Δίπλα σας */
+html body .r5-nbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+html body .r5-nb { position: relative; display: block; height: 220px; border-radius: 20px; overflow: hidden; background: var(--r5-p); color: #F6F2E9; text-decoration: none; isolation: isolate; }
+html body .r5-nb__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+html body .r5-nb:hover .r5-nb__img { transform: scale(1.05); }
+html body .r5-nb::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18, 60, 59, 0) 30%, rgba(18, 60, 59, .92) 85%); }
+html body .r5-nb.is-all::after { display: none; }
+html body .r5-nb__b { position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 4px; }
+html body .r5-nb__s { font-size: 13px; color: #D7DFD8; }
+html body .r5-nb__n { font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; color: #F6F2E9; }
+
+@media (max-width: 1024px) {
+	html body .r5-wrap { padding: 0 16px; }
+	html body .r5-hero { min-height: 0; }
+	html body .r5-hero::before { background: linear-gradient(180deg, rgba(18, 60, 59, .4) 0%, rgba(18, 60, 59, .6) 40%, rgba(18, 60, 59, .96) 80%); }
+	html body .r5-hero__in { flex-direction: column; align-items: stretch; gap: 22px; padding-top: 26px; padding-bottom: 118px; }
+	html body .r5-hero__text { flex: none; gap: 16px; }
+	html body .r5-lead { font-size: 16px; }
+	html body .r5-hero__map { flex: none; padding: 12px 14px 10px; border-radius: 18px; }
+	html body .r5-credit { left: 16px; bottom: 90px; }
+	html body .r5-glance { margin-top: -78px; }
+	html body .r5-glance dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 20px; }
+	html body .r5-glance dl > div + div { border-left: 0; padding-left: 0; }
+	html body .r5-glance dd { font-size: 24px; }
+	html body .r5-prog-sec { padding-top: 40px; }
+	html body .r5-prog { padding: 24px 20px; }
+	html body .r5-steps { flex-direction: column; gap: 16px; }
+	html body .r5-sec { padding-top: 56px; }
+	html body .r5-sec.is-sand { margin-top: 56px; padding: 44px 0 48px; }
+	html body .r5-last { padding-bottom: 56px; }
+	html body .r5-prefs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	html body .r5-pref { padding: 12px 12px 14px; gap: 10px; }
+	html body .r5-pref__head { flex-direction: column; gap: 2px; }
+	html body .r5-pref__name { font-size: 26px; }
+	html body .r5-chip { font-size: 11px; padding: 3px 8px; min-height: 26px; }
+	html body .r5-recs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	html body .r5-rec__top { height: 150px; }
+	html body .r5-rec__body { padding: 12px 14px 14px; }
+	html body .r5-rec__t { font-size: 16px; }
+	html body .r5-nbs { grid-template-columns: 1fr; gap: 12px; }
+	html body .r5-nb { height: 170px; }
+	html body .r5-nb.is-all { height: 110px; }
+}
+@media (max-width: 560px) {
+	html body .r5-recs { grid-template-columns: 1fr; }
+	html body .r5-rec__top { height: 190px; }
+	html body .r5-rec.is-send { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html body .r5 * { transition: none !important; }
+}
+@media print {
+	html body .r5-hero__img, html body .r5-hero::before, html body .r5-hero__map, html body .r5-btns, html body .r5-nbs { display: none; }
+	html body .r5-hero { color: #174C4B; background: none; min-height: 0; }
+}
