@@ -47,6 +47,12 @@ function ellada_hc_pairs( $limit = 4 ) {
 	);
 	// Πρώτα όσες έχουν φωτογραφία.
 	usort( $ids, fn( $a, $b ) => (int) has_post_thumbnail( $b ) - (int) has_post_thumbnail( $a ) );
+	// Αρχική v4: πρώτα όσες δεν φαίνονται ήδη πιο πάνω (με φωτογραφία → ήδη ορατές → χωρίς φωτογραφία).
+	if ( function_exists( 'ellada_home_v4_on' ) && ellada_home_v4_on() ) {
+		$shown = array_flip( ellada_home_shown_ids() );
+		$rank  = fn( $i ) => ( has_post_thumbnail( $i ) ? 0 : 2 ) + ( isset( $shown[ $i ] ) ? 1 : 0 );
+		usort( $ids, fn( $a, $b ) => $rank( $a ) - $rank( $b ) );
+	}
 	$seen = array();
 	foreach ( $ids as $id ) {
 		$loc   = (int) get_post_meta( $id, 'location', true );

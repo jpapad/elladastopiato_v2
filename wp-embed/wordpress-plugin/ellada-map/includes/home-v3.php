@@ -241,7 +241,7 @@ function ellada_h3_collections( $orig ) {
 
 	// Κολάζ: 1 μεγάλη + 3 μικρές + «+N ακόμα».
 	// Πρώτα όσες δεν φαίνονται ήδη στις «Πρόσφατες».
-	$seen   = (array) ( $GLOBALS['ellada_h3_latest_ids'] ?? array() );
+	$seen   = function_exists( 'ellada_home_v4_on' ) && ellada_home_v4_on() ? ellada_home_shown_ids() : (array) ( $GLOBALS['ellada_h3_latest_ids'] ?? array() );
 	$photos = array_merge( array_diff( $photos, $seen ), array_intersect( $photos, $seen ) );
 	$tiles  = '';
 	$show   = array_slice( $photos, 0, 4 );

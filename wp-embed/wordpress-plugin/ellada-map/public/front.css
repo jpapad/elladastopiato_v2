@@ -2980,3 +2980,29 @@ html.xm-on .xm-toast__x { position: absolute; right: 10px; top: 10px; width: 32p
 	html.xm-on .xm-foot__t b { font-size: 24px; }
 }
 @media print { .xm-bar, .xm-stars, .xm-rib, .xm-foot, .xm-coin-w, .xm-toast { display: none !important; } }
+
+/* ═════ 1.52.0 Αρχική v4 «τακτοποίηση» (body.ellada-h4) ═════ */
+body.ellada-h4 .elementor-element.elementor-element-h6-guide,
+body.ellada-h4 .elementor-element.elementor-element-h6-submit { display: none !important; }
+html body .h4-gstrip { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 22px 26px; border-radius: 22px; background: #174C4B; color: #F6F2E9; }
+html body .h4-gstrip__t { display: flex; flex-direction: column; gap: 4px; }
+html body p.h4-gstrip__eyb { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #DDB06C; }
+html body p.h4-gstrip__n { margin: 0; font-size: 15px; line-height: 1.5; color: #F6F2E9; }
+html body .h4-gstrip__n b { font-family: "Fira Sans Extra Condensed", sans-serif; font-size: 22px; font-weight: 800; color: #FFFFFF; }
+html body .h4-gstrip__n a { color: #F6F2E9; text-decoration: underline; text-underline-offset: 3px; }
+html body a.h4-gstrip__btn { flex: none; padding: 13px 20px; border-radius: 999px; background: #D29A48; color: #123C3B; font-size: 14px; font-weight: 700; text-decoration: none; }
+html body a.h4-gstrip__btn:hover { background: #DDB06C; color: #123C3B; }
+html body details.h4-bench > summary { list-style: none; cursor: default; }
+html body details.h4-bench > summary::-webkit-details-marker { display: none; }
+html body .h4-bench__more { display: none; }
+@media (max-width: 767px) {
+	html body .h4-gstrip { flex-direction: column; align-items: stretch; padding: 20px; }
+	html body a.h4-gstrip__btn { text-align: center; }
+	html body details.h4-bench > summary { cursor: pointer; align-items: center; margin-bottom: 0; }
+	html body details.h4-bench[open] > summary { margin-bottom: 8px; }
+	html body details.h4-bench:not([open]) .h3s-legend { display: none; }
+	html body .h4-bench__more { display: inline-flex; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #E7E2D5; align-items: center; justify-content: center; }
+	html body .h4-bench__more::before { content: ""; width: 9px; height: 9px; border-right: 2px solid #174C4B; border-bottom: 2px solid #174C4B; transform: translateY(-2px) rotate(45deg); }
+	html body details.h4-bench[open] .h4-bench__more::before { transform: translateY(2px) rotate(-135deg); }
+	body.ellada-h4 .fx2-ings { display: none; }
+}

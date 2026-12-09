@@ -229,6 +229,7 @@ function ellada_h3b_season( $orig ) {
 		$pick = array_values( array_unique( array_merge( $pick, $all ) ) );
 	}
 	$pick = array_slice( $pick, 0, 3 );
+	$GLOBALS['ellada_h3b_season_ids'] = $pick;
 	$list = '';
 	if ( $pick ) {
 		$list = '<div class="h3s-recipes"><div class="h3s-bhead"><h3>Με υλικά της εποχής</h3></div>' . implode( '', array_map( fn( $r ) => ellada_h3b_rcard( $r, $m ), $pick ) ) . '</div>';
