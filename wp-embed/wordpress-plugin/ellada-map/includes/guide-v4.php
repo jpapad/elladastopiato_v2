@@ -8,6 +8,7 @@
  *     Χωρίς «Ξεκινήστε από εδώ» και tabs (η Κρήτη δεν επαναλαμβάνεται).
  *   - «Τι να φάτε πού»: λωρίδα με συνταγές (φωτογραφία + τόπος).
  *   - Ήπιο κάλεσμα «Ξέρετε έναν τόπο καλύτερα από εμάς;».
+ *   - 1.56.0–1: μικρός χάρτης στις κάρτες περιφερειών (τονίζει την περιφέρεια στο hover/focus).
  * Επαναφορά = κλείσιμο του flag (επιστρέφει η v2 του guide-v2.php).
  *
  * @package ElladaMap
@@ -105,7 +106,17 @@ function ellada_guide_v4_html() {
 	/* Οι 13 περιφέρειες */
 	$big   = '';
 	$small = '';
+	// 1.56.0–1: μικρός χάρτης σε κάθε κάρτα που τονίζει την περιφέρεια (φαίνεται στο hover/focus· σε αφή πάντα).
+	$defs = '';
+	if ( function_exists( 'ellada_guide_mini_svg' ) ) {
+		$first = ellada_guide_mini_svg( '', '', 'g4-map' );
+		if ( 0 === strpos( $first, '<svg width="0"' ) ) {
+			$defs = substr( $first, 0, strpos( $first, '</svg>' ) + 6 );
+		}
+	}
 	foreach ( $regs as $region => $r ) {
+		$map = function_exists( 'ellada_guide_mini_svg' ) ? ellada_guide_mini_svg( $region, '', 'g4-map' ) : '';
+		$map = $map ? '<span class="g4-mapbox" aria-hidden="true">' . $map . '</span>' : '';
 		$sum = sprintf( '%d %s · %d δήμοι', count( $r['prefs'] ), 1 === count( $r['prefs'] ) ? 'νομός' : 'νομοί', $r['munis'] );
 		$url = $r['id'] ? get_permalink( $r['id'] ) : '';
 		$img = $r['cover'] ? wp_get_attachment_image( $r['cover'], 'medium_large', false, array( 'class' => 'g4-img', 'alt' => '', 'loading' => 'lazy', 'sizes' => $r['full'] ? '(max-width: 767px) 100vw, 600px' : '(max-width: 767px) 50vw, 290px' ) ) : '';
@@ -115,7 +126,7 @@ function ellada_guide_v4_html() {
 				$pid    = $pages['prefecture'][ $p ] ?? 0;
 				$chips .= $pid ? '<a class="g4-chip" href="' . esc_url( get_permalink( $pid ) ) . '">' . esc_html( ellada_guide_prefecture_title( $p ) ) . '</a>' : '';
 			}
-			$big .= '<article class="g4-card g4-big' . ( $img ? '' : ' no-img' ) . '">' . $img . '<div class="g4-body">'
+			$big .= '<article class="g4-card g4-big' . ( $img ? '' : ' no-img' ) . '">' . $img . $map . '<div class="g4-body">'
 				. '<span class="g4-badge">Πλήρης οδηγός</span>'
 				. '<h3 class="g4-name"><a class="g4-link" href="' . esc_url( $url ) . '">' . esc_html( $region ) . '</a></h3>'
 				. '<p class="g4-lead">' . esc_html( ellada_guide_first_sentence( $r['id'] ) ) . '</p>'
@@ -125,7 +136,7 @@ function ellada_guide_v4_html() {
 			continue;
 		}
 		$pill   = $r['recipes'] ? sprintf( 1 === $r['recipes'] ? '%d συνταγή' : '%d συνταγές', $r['recipes'] ) : 'Ο οδηγός γράφεται';
-		$inner  = $img . '<span class="g4-pill' . ( $r['recipes'] ? '' : ' is-soon' ) . '">' . esc_html( $pill ) . '</span>'
+		$inner  = $img . $map . '<span class="g4-pill' . ( $r['recipes'] ? '' : ' is-soon' ) . '">' . ( $r['recipes'] ? esc_html( $pill ) : '<span class="g4-pl">' . esc_html( $pill ) . '</span><span class="g4-ps">Σε εξέλιξη</span>' ) . '</span>'
 			. '<span class="g4-body"><span class="g4-name">' . esc_html( $region ) . '</span><span class="g4-meta">' . esc_html( $sum ) . '</span></span>';
 		$small .= $url
 			? '<a class="g4-card' . ( $img ? '' : ' no-img' ) . '" href="' . esc_url( $url ) . '">' . $inner . '</a>'
@@ -134,7 +145,7 @@ function ellada_guide_v4_html() {
 	$pct   = max( 4, (int) round( 100 * $full / max( 1, count( $regs ) ) ) );
 	$html .= '<section class="g4-sec"><div class="ellada-ghub__wrap"><div class="g4-head"><div><p class="ellada-ghub__eyebrow is-dark">Όλοι οι τόποι</p><h2 class="ellada-ghub__h">Οι 13 <strong>περιφέρειες</strong></h2></div>'
 		. sprintf( '<div class="g4-prog"><p><strong>%d</strong> %s · <strong>%d</strong> γράφονται τώρα</p><div class="g4-bar" role="img" aria-label="%s"><span style="width:%d%%"></span></div></div>', $full, 1 === $full ? 'πλήρης οδηγός' : 'πλήρεις οδηγοί', count( $regs ) - $full, esc_attr( sprintf( '%d από %d περιφέρειες με πλήρη οδηγό', $full, count( $regs ) ) ), $pct )
-		. '</div><div class="g4-grid">' . $big . $small . '</div></div></section>';
+		. '</div>' . $defs . '<div class="g4-grid">' . $big . $small . '</div></div></section>';
 
 	/* Τι να φάτε πού */
 	$ids    = get_posts(

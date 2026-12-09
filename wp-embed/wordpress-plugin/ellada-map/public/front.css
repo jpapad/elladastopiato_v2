@@ -3125,3 +3125,28 @@ html body a.g4-cta__btn:hover { background: #123C3B; color: #F6F2E9; }
 	html body a.g4-dish img { height: 124px; }
 	html body .g4-cta { padding: 22px; }
 }
+
+/* 1.56.0 Εξερευνήστε v4: μικρός χάρτης στις κάρτες περιφερειών */
+html body .g4-mapbox { position: absolute; top: 14px; left: 14px; z-index: 1; width: 92px; padding: 6px; border-radius: 12px; background: rgba(18, 60, 59, .82); box-shadow: 0 6px 18px rgba(11, 30, 29, .35); opacity: 0; transform: translateY(-6px) scale(.92); transform-origin: top left; transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+html body .g4-big .g4-mapbox { top: 22px; left: 22px; width: 120px; padding: 9px; border-radius: 16px; }
+html body .g4-mapbox svg { display: block; width: 100%; height: auto; }
+html body .g4-map .is-other, html body .g4-map .is-other path { fill: rgba(246, 242, 233, .28); stroke: rgba(18, 60, 59, .9); stroke-width: .6; }
+html body .g4-map .is-on { fill: #D97745; stroke: #F6F2E9; stroke-width: .9; }
+html body .g4-card:hover .g4-mapbox, html body .g4-card:focus-visible .g4-mapbox, html body .g4-card:focus-within .g4-mapbox { opacity: 1; transform: none; }
+@media (hover: none) {
+	html body .g4-mapbox { opacity: 1; transform: none; }
+}
+@media (max-width: 1024px) {
+	html body .g4-mapbox { top: 10px; left: auto; right: 10px; width: 58px; padding: 4px; border-radius: 9px; transform-origin: top right; }
+	html body .g4-big .g4-mapbox { top: 16px; left: auto; right: 16px; width: 92px; padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html body .g4-mapbox { transition: none; }
+}
+@media print { html body .g4-mapbox { display: none; } }
+html body .g4-pill .g4-ps { display: none; }
+@media (max-width: 1024px) {
+	html body .g4-mapbox { width: 46px; padding: 4px; border-radius: 8px; }
+	html body .g4-pill .g4-pl { display: none; }
+	html body .g4-pill .g4-ps { display: inline; }
+}
