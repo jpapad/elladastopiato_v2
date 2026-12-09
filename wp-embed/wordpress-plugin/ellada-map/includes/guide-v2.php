@@ -275,9 +275,12 @@ add_shortcode(
 		}
 		$cover = (int) get_post_meta( $id, 'cover_image', true );
 		$img   = $cover ? wp_get_attachment_image_url( $cover, 'full' ) : '';
-		$style = $img ? '<style>.s-loc-hero{background:linear-gradient(90deg,rgba(23,76,75,.92) 0%,rgba(23,76,75,.7) 45%,rgba(23,76,75,.25) 100%),url("' . esc_url( $img ) . '") center/cover no-repeat!important}</style>' : '';
-		$map   = $img ? '' : apply_filters( 'ellada_guide_hero_map', ellada_guide_mini_svg( $c['region'], 'region' === $c['level'] ? '' : $c['pref'] ), $c );
-		return $style . '<div class="ellada-ghero"><p class="ellada-ghero__meta">' . esc_html( implode( ' · ', array_filter( $bits ) ) ) . '</p>' . $map . '</div>';
+		// Με φωτογραφία αναφοράς (περιφέρειες, 1.53): ο χάρτης με τους νομούς μένει — είναι και η πλοήγηση.
+		$credit = ( $img && function_exists( 'ellada_photo_credit_text' ) ) ? ellada_photo_credit_text( $cover ) : '';
+		$keep   = (bool) $credit;
+		$style  = $img ? '<style>.s-loc-hero{background:linear-gradient(90deg,rgba(23,76,75,.94) 0%,rgba(23,76,75,.78) 45%,rgba(23,76,75,' . ( $keep ? '.5' : '.25' ) . ') 100%),url("' . esc_url( $img ) . '") center/cover no-repeat!important}</style>' : '';
+		$map    = ( $img && ! $keep ) ? '' : apply_filters( 'ellada_guide_hero_map', ellada_guide_mini_svg( $c['region'], 'region' === $c['level'] ? '' : $c['pref'] ), $c );
+		return $style . '<div class="ellada-ghero' . ( $keep ? ' has-photo' : '' ) . '"><p class="ellada-ghero__meta">' . esc_html( implode( ' · ', array_filter( $bits ) ) ) . '</p>' . $map . ( $credit ? '<p class="ellada-ghero__credit">Φωτ.: ' . $credit . '</p>' : '' ) . '</div>';
 	}
 );
 

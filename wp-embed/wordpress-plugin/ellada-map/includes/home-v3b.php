@@ -242,6 +242,7 @@ function ellada_h3b_season( $orig ) {
 function ellada_h3b_region_img( $name, $page, array &$taken ) {
 	$cover = $page ? (int) get_post_meta( $page, 'cover_image', true ) : 0;
 	if ( $cover && wp_get_attachment_image_url( $cover, 'medium_large' ) ) {
+		$GLOBALS['ellada_h3b_covers'][ $name ] = $cover;
 		return wp_get_attachment_image( $cover, 'medium_large', false, array( 'class' => 'h3r-img', 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 767px) 50vw, 400px' ) );
 	}
 	$ids = get_posts(
@@ -330,7 +331,8 @@ function ellada_h3b_regions() {
 			esc_url( add_query_arg( 'thema', 'syntagi', home_url( '/epikoinonia/' ) ) )
 		);
 	}
-	return '<div class="h3r">' . $meter . '<ul class="h3r-grid">' . $tiles . '</ul>' . $foot . '</div>';
+	$credits = function_exists( 'ellada_photo_credits_line' ) ? ellada_photo_credits_line( (array) ( $GLOBALS['ellada_h3b_covers'] ?? array() ), 'h3r-credits' ) : '';
+	return '<div class="h3r">' . $meter . '<ul class="h3r-grid">' . $tiles . '</ul>' . $foot . $credits . '</div>';
 }
 
 add_filter(

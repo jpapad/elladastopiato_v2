@@ -55,7 +55,8 @@ function ellada_guide_tabs_html( $byreg, $pages, $munis ) {
 	if ( empty( $mini['regions'] ) ) {
 		return '';
 	}
-	$defs = '';
+	$defs   = '';
+	$covers = array();
 	foreach ( $mini['regions'] as $name => $d ) {
 		$defs .= '<path id="gtr-' . esc_attr( ellada_gtabs_slug( $name ) ) . '" d="' . esc_attr( $d ) . '"/>';
 	}
@@ -76,6 +77,9 @@ function ellada_guide_tabs_html( $byreg, $pages, $munis ) {
 
 		/* Εικόνα της καρτέλας */
 		$cover = $rid ? (int) get_post_meta( $rid, 'cover_image', true ) : 0;
+		if ( $cover ) {
+			$covers[ $region ] = $cover;
+		}
 		$thumb = $cover
 			? wp_get_attachment_image( $cover, 'thumbnail', false, array( 'class' => 'ellada-gtabs__photo', 'loading' => 'lazy', 'alt' => '' ) )
 			: ( ! empty( $mini['regions'][ $region ] )
@@ -165,6 +169,7 @@ function ellada_guide_tabs_html( $byreg, $pages, $munis ) {
 	return '<div class="ellada-gtabs" id="' . $id . '" data-first="' . esc_attr( $first ) . '">' . $defs
 		. '<div class="ellada-gtabs__list" role="tablist" aria-label="Οι 13 περιφέρειες" aria-orientation="vertical">' . $tabs . '</div>'
 		. '<div class="ellada-gtabs__panels">' . $panels . '</div></div>'
+		. ( function_exists( 'ellada_photo_credits_line' ) ? ellada_photo_credits_line( $covers, 'ellada-gtabs__credits' ) : '' )
 		. '<script>(function(){var w=document.getElementById("' . $id . '");if(!w)return;w.classList.add("is-js");'
 		. 'var tabs=[].slice.call(w.querySelectorAll("[role=tab]")),pans=[].slice.call(w.querySelectorAll("[role=tabpanel]"));'
 		. 'function show(s,focus,push){tabs.forEach(function(t){var on=t.dataset.slug===s;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;if(on){if(focus)t.focus();'

@@ -94,7 +94,7 @@ add_action(
 			function rgb(s) { var m = s && s.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(',').map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
 			function lum(c) { return [c.r, c.g, c.b].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
 			function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
-			function bgOf(el) { for (var e = el; e && e.nodeType === 1; e = e.parentElement || (e.getRootNode && e.getRootNode().host)) { var cs = getComputedStyle(e); if (cs.backgroundImage && cs.backgroundImage !== 'none' && !/gradient/.test(cs.backgroundImage)) return null; var c = rgb(cs.backgroundColor); if (c && c.a > 0.85) return c; } return { r: 246, g: 242, b: 233, a: 1 }; }
+			function bgOf(el) { for (var e = el; e && e.nodeType === 1; e = e.parentElement || (e.getRootNode && e.getRootNode().host)) { var cs = getComputedStyle(e); if (cs.backgroundImage && cs.backgroundImage !== 'none' && /url\(/.test(cs.backgroundImage)) return null; var c = rgb(cs.backgroundColor); if (c && c.a > 0.85) return c; } return { r: 246, g: 242, b: 233, a: 1 }; }
 			function fixContrast(root) {
 				var els = root.querySelectorAll('h1,h2,h3,h4,p,span,a,dt,dd,li,label,strong,em,button,figcaption,small,legend,td,th,div');
 				els.forEach(function (el) {
