@@ -3008,12 +3008,19 @@ html body .h4-bench__more { display: none; }
 }
 
 /* ═════ 1.53.0 Αναφορά δημιουργού φωτογραφιών (Wikimedia Commons) ═════ */
-html body p.ellada-credits { margin: 14px 0 0; font-size: 12px; line-height: 1.6; color: #58615E; }
-html body p.ellada-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-html body p.ellada-credits a:hover { color: #174C4B; }
+html body details.ellada-credits { position: relative; display: flex; justify-content: flex-end; margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #58615E; }
+html body details.ellada-credits > summary { list-style: none; cursor: pointer; padding: 4px 8px; border-radius: 999px; }
+html body details.ellada-credits > summary::-webkit-details-marker { display: none; }
+html body details.ellada-credits > summary:hover, html body details.ellada-credits[open] > summary { background: rgba(23, 76, 75, .08); color: #174C4B; }
+html body details.ellada-credits > summary:focus-visible { outline: 2px solid #174C4B; outline-offset: 2px; }
+html body details.ellada-credits > ul { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; width: min(440px, calc(100vw - 32px)); max-height: 60vh; overflow: auto; margin: 0; padding: 12px 16px; list-style: none; background: #FAF8F2; border: 1px solid #DDD6C6; border-radius: 14px; box-shadow: 0 14px 34px rgba(18, 60, 59, .18); text-align: left; }
+html body details.ellada-credits > ul li { padding: 3px 0; }
+html body details.ellada-credits > ul strong { font-weight: 700; color: #343B39; }
+html body details.ellada-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+html body details.ellada-credits a:hover { color: #174C4B; }
 html body p.ellada-ghero__credit { margin: 14px 0 0; font-size: 12px; line-height: 1.4; color: #F6F2E9; }
 html body p.ellada-ghero__credit a { color: #F6F2E9; text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 1025px) {
 	html body .ellada-ghero.has-photo .ellada-ghero__credit { position: static; display: table; margin: 18px 0 0; max-width: 340px; padding: 4px 10px; border-radius: 999px; background: rgba(18, 60, 59, .78); text-align: right; }
 }
-@media print { p.ellada-credits, p.ellada-ghero__credit { display: none; } }
+@media print { .ellada-credits, p.ellada-ghero__credit { display: none; } }

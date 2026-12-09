@@ -32,8 +32,9 @@ function ellada_photo_credits_line( array $list, $class = '' ) {
 	foreach ( $list as $label => $att ) {
 		$t = ellada_photo_credit_text( $att );
 		if ( $t ) {
-			$bits[] = '<span>' . esc_html( $label ) . ' — ' . $t . '</span>';
+			$bits[] = '<li><strong>' . esc_html( $label ) . '</strong> — ' . $t . '</li>';
 		}
 	}
-	return $bits ? '<p class="ellada-credits ' . esc_attr( $class ) . '">Φωτογραφίες: ' . implode( ' · ', $bits ) . '</p>' : '';
+	/* 1.53.3: διακριτικό — κλειστό <details>, η λίστα ανοίγει σε κάρτα πάνω από το κουμπάκι. */
+	return $bits ? '<details class="ellada-credits ' . esc_attr( $class ) . '"><summary><span aria-hidden="true">ⓘ</span> Φωτογραφίες: Wikimedia Commons</summary><ul>' . implode( '', $bits ) . '</ul></details>' : '';
 }
