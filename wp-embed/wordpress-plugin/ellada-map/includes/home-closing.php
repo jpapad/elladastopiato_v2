@@ -86,7 +86,7 @@ function ellada_hc_dishes() {
 	}
 	// Σύντομα ονόματα (ως το κόμμα), μοναδικά, με πεζά πρώτο γράμμα όπως είναι.
 	$names = array_map( fn( $n ) => trim( preg_split( '/[,(]/u', $n )[0] ), $names );
-	return array_values( array_unique( array_filter( $names ) ) );
+	return apply_filters( 'ellada_hc_dishes', array_values( array_unique( array_filter( $names ) ) ) );
 }
 add_action(
 	'save_post_ellada_recipe',

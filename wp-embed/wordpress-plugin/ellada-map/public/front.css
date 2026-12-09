@@ -2902,3 +2902,81 @@ html body .is-noimg .fx2-favbtn:hover, html body .is-noimg .fx2-favbtn.is-on { b
 	html body .is-noimg .fx2-favbtn { width: 50px; }
 	html body .fx2-prev span:first-child { display: block; }
 }
+
+/* ═══ 1.51.0 Γιορτινή διακόσμηση (xmas) — όλα κάτω από html.xm-on ═══ */
+.xm-bar, .xm-p-xmas, .xm-p-noel, .xm-p-ny, .xm-ic-star, .xm-ic-rodi { display: none; }
+html.xm-on .xm-bar { display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; min-height: 46px; padding: 8px 56px; box-sizing: border-box; background: #123C3B; color: #F6F2E9; font: 400 14px/1.35 "Commissioner", sans-serif; }
+html.xm-on.xm-bar-x .xm-bar { display: none; }
+html.xm-xmas .xm-p-xmas, html.xm-noel .xm-p-noel, html.xm-ny .xm-p-ny { display: inline; }
+html.xm-xmas .xm-ic-star, html.xm-noel .xm-ic-star, html.xm-ny .xm-ic-rodi { display: block; }
+html.xm-on .xm-bar__ic { flex: none; color: #D29A48; }
+html.xm-on .xm-bar__ic svg { display: block; width: 14px; height: 14px; }
+html.xm-ny .xm-bar__ic svg { width: 20px; height: 20px; }
+html.xm-on .xm-bar__a { color: #F6F2E9 !important; text-decoration: none; }
+html.xm-on .xm-bar__a b { font-weight: 700; }
+html.xm-on .xm-bar__a:hover, html.xm-on .xm-bar__a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+html.xm-on .xm-bar__a > span[aria-hidden] { color: #DDB06C; }
+html.xm-on .xm-bar__chip { flex: none; padding: 4px 12px; border-radius: 999px; border: 1px solid #2C6866; color: #DDB06C; font-size: 12px; font-weight: 700; }
+html.xm-on .xm-bar__chip:empty { display: none; }
+html.xm-on .xm-bar__x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: #A9BDB8 !important; font-size: 16px; line-height: 1; cursor: pointer; }
+html.xm-on .xm-bar__x:hover { background: #235B59 !important; color: #F6F2E9 !important; }
+/* λογότυπο: αστέρι πάνω από το πιάτο */
+html.xm-on a[data-interaction-id$="-logo"] { position: relative; }
+html.xm-on a[data-interaction-id$="-logo"]::after { content: ""; position: absolute; left: 14.5%; top: -9px; width: 14px; height: 14px; transform: translateX(-50%); pointer-events: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z' fill='%23D29A48'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* hero αρχικής */
+html.xm-on .elementor-element-home2-hero { position: relative; }
+html.xm-on body .elementor-element.elementor-element-home2-hero > .elementor-element-home2-hero-in { position: relative; z-index: 2; }
+html.xm-on body .elementor-element.elementor-element-home2-hero > .xm-stars { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; z-index: 1; pointer-events: none; }
+html.xm-on .xm-stars i { position: absolute; display: block; color: #DDB06C; opacity: .55; animation: xm-tw 5s ease-in-out infinite; }
+html.xm-on .xm-stars i svg { display: block; width: 100%; height: 100%; }
+@keyframes xm-tw { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: .9; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { html.xm-on .xm-stars i { animation: none; opacity: .6; } }
+html.xm-on .elementor-element-home2-hero h1.s-home2-title::before {
+	content: "ΚΑΛΑ ΧΡΙΣΤΟΥΓΕΝΝΑ"; content: "ΚΑΛΑ ΧΡΙΣΤΟΥΓΕΝΝΑ" / "";
+	display: flex; align-items: center; min-height: 34px; margin-bottom: 14px; padding-left: 44px; font: 700 13px/1.2 "Commissioner", sans-serif; letter-spacing: .16em; color: #DDB06C;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 42h52l-8 12H14z' fill='%23D29A48'/%3E%3Cpath d='M31 9v31' stroke='%23D29A48' stroke-width='2.5'/%3E%3Cpath d='M33.5 12 50 38H33.5z' fill='%23D29A48'/%3E%3Cpath d='M28.5 16 15 38h13.5z' fill='%23D29A48' opacity='.7'/%3E%3Cpath d='M31 1l1.2 4.3 4.3 1.2-4.3 1.2L31 12l-1.2-4.3-4.3-1.2 4.3-1.2z' fill='%23DDB06C'/%3E%3C/svg%3E") left center / 34px 34px no-repeat;
+}
+html.xm-noel .elementor-element-home2-hero h1.s-home2-title::before { content: "ΧΡΟΝΙΑ ΠΟΛΛΑ"; content: "ΧΡΟΝΙΑ ΠΟΛΛΑ" / ""; }
+html.xm-ny .elementor-element-home2-hero h1.s-home2-title::before { content: "ΚΑΛΗ ΧΡΟΝΙΑ"; content: "ΚΑΛΗ ΧΡΟΝΙΑ" / "";
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M24 16l2-9 6 5 6-5 2 9z' fill='%23A8323A'/%3E%3Ccircle cx='32' cy='38' r='21' fill='%23A8323A'/%3E%3Cpath d='M44 12q6 2 8 8-7 0-10-5z' fill='%237C9A62'/%3E%3C/svg%3E"); }
+/* κορδέλα στις κάρτες */
+html.xm-on .xm-rib { position: absolute; left: 12px; top: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: 999px; background: #D29A48; color: #123C3B; font: 700 12px/1 "Commissioner", sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,.18); pointer-events: none; }
+html.xm-on .xm-rib svg { width: 11px; height: 11px; display: block; }
+html.xm-on .h3x-tags .xm-rib { position: static; box-shadow: none; }
+html.xm-on .ellada-card__media { position: relative; }
+/* footer */
+html.xm-on .xm-foot { display: flex; align-items: center; gap: 18px; margin: 0 0 32px; padding: 0 0 28px; border-bottom: 1px solid rgba(246,242,233,.12); color: #F6F2E9; }
+html.xm-on .xm-foot__ic { display: flex; align-items: center; gap: 8px; flex: none; }
+html.xm-on .xm-foot__ic svg { display: block; width: 40px; height: 40px; }
+html.xm-on .xm-foot__ic svg + svg { width: 32px; height: 32px; }
+html.xm-on .xm-foot__t { display: flex; flex-direction: column; gap: 4px; }
+html.xm-on .xm-foot__t b { font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; }
+html.xm-on .xm-foot__t span { color: #A9BDB8; font-size: 15px; }
+/* κορδέλα «Κάθε τόπος»: ✦ ανάμεσα */
+html.xm-on .ellada-hc__track span::after { content: "✦"; color: #D29A48; }
+/* φλουρί */
+html.xm-on .xm-coin-host { position: relative; }
+html.xm-on .xm-coin-w { position: absolute; right: 0; top: 0; z-index: 4; }
+html.xm-on .xm-coin { width: 40px; height: 40px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; cursor: pointer; filter: drop-shadow(0 0 8px rgba(221,176,108,.85)); animation: xm-glint 2.4s ease-in-out infinite; }
+html.xm-on .xm-coin svg { display: block; width: 100%; height: 100%; }
+@keyframes xm-glint { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { html.xm-on .xm-coin { animation: none; } }
+html.xm-on .xm-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99999; width: min(520px, calc(100vw - 24px)); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px 48px 16px 18px; border-radius: 20px; background: #174C4B; color: #F6F2E9; box-shadow: 0 24px 48px rgba(18,60,59,.45); font-family: "Commissioner", sans-serif; animation: xm-in .35s ease-out; }
+@keyframes xm-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+html.xm-on .xm-toast__c svg { display: block; width: 48px; height: 48px; }
+html.xm-on .xm-toast__t { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 4px; }
+html.xm-on .xm-toast__t b { font-size: 17px; }
+html.xm-on .xm-toast__t span { font-size: 14px; color: #D7DFD8; }
+html.xm-on .xm-toast__s { padding: 10px 18px !important; border: 0 !important; border-radius: 999px !important; background: #D29A48 !important; color: #123C3B !important; font: 700 14px/1 "Commissioner", sans-serif !important; cursor: pointer; }
+html.xm-on .xm-toast__x { position: absolute; right: 10px; top: 10px; width: 32px; height: 32px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: #A9BDB8 !important; cursor: pointer; }
+@media (max-width: 767px) {
+	html.xm-on .xm-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-content: start; align-items: start; gap: 2px 10px; padding: 9px 48px 9px 14px; font-size: 13px; }
+	html.xm-on .xm-bar__ic { padding-top: 2px; }
+	html.xm-on .xm-bar__chip { grid-column: 2; justify-self: start; padding: 0; border: 0; font-weight: 600; }
+	html.xm-on body .elementor-element.elementor-element-home2-hero > .xm-stars { width: 100%; }
+	html.xm-on .elementor-element-home2-hero h1.s-home2-title::before { white-space: nowrap; font-size: 12px; letter-spacing: .14em; padding-left: 40px; background-size: 30px 30px; }
+	html.xm-on .xm-foot { gap: 12px; flex-direction: column; align-items: flex-start; }
+	html.xm-on .xm-foot__t b { font-size: 24px; }
+}
+@media print { .xm-bar, .xm-stars, .xm-rib, .xm-foot, .xm-coin-w, .xm-toast { display: none !important; } }
