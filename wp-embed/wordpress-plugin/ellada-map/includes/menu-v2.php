@@ -44,6 +44,7 @@ function ellada_menu_v2_kind( $item ) {
 			'odigos'          => 'pin',
 			'epikoinonia'     => 'mail',
 			'oi-syntages-mou' => 'heart',
+			'ethima'          => 'spark',
 		);
 		return $map[ $slug ] ?? 'dot';
 	}
@@ -62,6 +63,7 @@ function ellada_menu_v2_icon( $kind ) {
 		'book'  => '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',
 		'heart' => '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
 		'dot'   => '<circle cx="12" cy="12" r="3.2"/>',
+		'spark' => '<path d="M11 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z"/><path d="M19 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z"/>',
 	);
 	return '<svg class="ellada-mi__ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( $p[ $kind ] ?? $p['dot'] ) . '</svg>';
 }
