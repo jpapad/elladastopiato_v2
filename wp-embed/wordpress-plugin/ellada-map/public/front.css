@@ -3406,3 +3406,77 @@ html body .cu-mini__more { margin-top: auto; padding-top: 4px; font-style: norma
 	html body .cu-strip__h { font-size: 30px; }
 }
 @media print { html body .cu-strip { display: none; } }
+
+/* ═══ 1.62.0 Έθιμα σε όλο το site (customs_v2) ═══ */
+/* Σελίδα /ethima/ */
+html body .cu-page { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; font-family: "Commissioner", sans-serif; color: #343B39; }
+html body .cu-hero { margin: 32px 0 28px; padding: 56px 48px 44px; border-radius: 32px; background-color: #174C4B; background-image: radial-gradient(circle at 88% 18%, rgba(210, 154, 72, .28), transparent 42%), radial-gradient(circle at 8% 100%, rgba(217, 119, 69, .22), transparent 40%); color: #F6F2E9; box-shadow: 0 24px 60px rgba(18, 60, 59, .25); }
+html body .cu-hero__eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #D29A48; }
+html body .cu-hero__h { margin: 0 0 14px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 76px; line-height: .95; text-transform: uppercase; color: #F6F2E9; }
+html body .cu-hero__h span { color: #D29A48; }
+html body .cu-hero__lead { max-width: 640px; margin: 0 0 26px; font-size: 19px; line-height: 1.6; color: #E8EDE9; }
+html body .cu-hero__nums { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; font-size: 15px; color: #D7DFD8; }
+html body .cu-hero__nums b { margin-right: 6px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-size: 34px; color: #F6F2E9; }
+html body .cu-chips { position: sticky; top: 84px; z-index: 5; margin: 0 0 8px; padding: 10px 0; background: #F6F2E9; }
+html body .cu-chips ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+html body .cu-chip { min-height: 42px; padding: 8px 18px; border-radius: 999px; border: 1px solid #E7E2D5; background: #FAF8F2; font: 800 14px "Commissioner", sans-serif; color: #174C4B; cursor: pointer; }
+html body .cu-chip span { margin-left: 4px; font-weight: 600; color: #58615E; }
+html body .cu-chip[aria-pressed="true"] { background: #174C4B; border-color: #174C4B; color: #F6F2E9; }
+html body .cu-chip[aria-pressed="true"] span { color: #D7DFD8; }
+html body .cu-chip:focus-visible { outline: 3px solid #D29A48; outline-offset: 2px; }
+html body .cu-group { margin-top: 40px; }
+html body .cu-group__h { margin: 0 0 18px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase; color: #174C4B; }
+html body .cu-group__h span { margin-left: 10px; font-family: "Commissioner", sans-serif; font-size: 15px; font-weight: 700; text-transform: none; color: #A8461A; }
+html body .cu-reg { font-size: 13px; color: #58615E; }
+html body .cu-reg::before { content: "·"; margin-right: 8px; }
+html body .cu-more summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; font-weight: 800; color: #174C4B; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+html body .cu-more[open] summary { margin-bottom: 12px; }
+html body .cu-pcard__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 10px 0 0; padding-top: 12px; border-top: 1px dashed #D3CBB8; }
+html body .cu-pcard__foot a { font-size: 14px; font-weight: 800; color: #A8461A; text-decoration: none; }
+html body .cu-pcard__foot a:hover { text-decoration: underline; }
+html body .cu-pcard__foot .cu-src { margin: 0; padding: 0; border: 0; font-size: 12px; }
+html body .cu-ask { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding: 32px 36px; border-radius: 24px; background: #E7E2D5; }
+html body .cu-ask h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: #174C4B; }
+html body .cu-ask p { margin: 0; font-size: 15px; line-height: 1.55; color: #343B39; }
+html body .cu-ask a { flex: 0 0 auto; padding: 14px 22px; border-radius: 999px; background: #174C4B; color: #F6F2E9; font-weight: 800; text-decoration: none; }
+html body .cu-ask a:hover { background: #123C3B; }
+/* Αρχική: μέσα στην πετρόλ κάρτα «Αυτές τις μέρες» */
+html body .cu-home { margin: 18px 0 20px; padding: 16px 18px; border-radius: 16px; background: rgba(246, 242, 233, .08); background-color: #1E5554; border: 1px solid rgba(210, 154, 72, .55); }
+html body .cu-home__k { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #D29A48; }
+html body .cu-home__a { display: flex; flex-direction: column; gap: 4px; color: #F6F2E9; text-decoration: none; }
+html body .cu-home__a strong { font-size: 18px; line-height: 1.25; color: #F6F2E9; }
+html body .cu-home__a span { font-size: 14px; line-height: 1.5; color: #E8EDE9; }
+html body .cu-home__a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+html body .cu-home__all { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; color: #F6F2E9; text-decoration: underline; text-underline-offset: 3px; }
+/* Συνταγή */
+html body .cu-rbox { position: relative; display: flex; gap: 24px; max-width: 1200px; margin: 28px auto 0; padding: 28px 32px; border-radius: 26px; background-color: #174C4B; background-image: radial-gradient(circle at 100% 0, rgba(210, 154, 72, .25), transparent 45%); color: #F6F2E9; }
+html body .cu-rbox__in { flex: 1 1 auto; min-width: 0; }
+html body .cu-rbox__k { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #D29A48; }
+html body .cu-rbox__h { margin: 0 0 10px; font-family: "Fira Sans Extra Condensed", "Commissioner", sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; text-transform: uppercase; color: #F6F2E9; }
+html body .cu-rbox__t { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: #E8EDE9; }
+html body .cu-rbox__links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
+html body .cu-rbox__links a { font-size: 15px; font-weight: 800; color: #F6F2E9; text-decoration: underline; text-underline-offset: 3px; }
+html body .cu-rbox__links a.is-quiet { font-weight: 600; color: #D7DFD8; }
+html body .cu-rbox__tag { flex: 0 0 auto; align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #D29A48; color: #123C3B; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+/* /odigos/ */
+html body .cu-g4 .cu-strip.is-odigos { margin: 0; max-width: none; }
+html body .cu-strip__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+html body .cu-strip__all { flex: 0 0 auto; margin-bottom: 24px; padding: 12px 20px; border-radius: 999px; background: #D29A48; color: #123C3B; font-weight: 800; text-decoration: none; }
+html body .cu-strip__all:hover { background: #DDB06C; }
+@media (max-width: 1024px) {
+	html body .cu-page { padding: 0 16px 56px; }
+	html body .cu-hero { margin-top: 16px; padding: 32px 22px 28px; border-radius: 24px; }
+	html body .cu-hero__h { font-size: 48px; }
+	html body .cu-hero__lead { font-size: 16px; }
+	html body .cu-chips { top: 64px; margin: 0 -16px 4px; padding: 8px 16px; }
+	html body .cu-chips ul { flex-wrap: nowrap; overflow-x: auto; }
+	html body .cu-chip { white-space: nowrap; min-height: 38px; padding: 6px 14px; }
+	html body .cu-group__h { font-size: 30px; }
+	html body .cu-ask { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+	html body .cu-rbox { flex-direction: column-reverse; gap: 12px; margin: 20px 0 0; padding: 22px 20px; border-radius: 22px; }
+	html body .cu-rbox__h { font-size: 25px; }
+	html body .cu-rbox__t { font-size: 15px; }
+	html body .cu-strip__top { flex-direction: column; align-items: flex-start; gap: 0; }
+	html body .cu-strip__all { margin-bottom: 18px; }
+}
+@media print { html body .cu-chips, html body .cu-ask, html body .cu-rbox, html body .cu-home { display: none !important; } html body .cu-more > *:not(summary) { display: block; } }
