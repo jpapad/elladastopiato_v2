@@ -243,7 +243,7 @@ add_action(
 					<div class="r6-hero__shade"></div>
 					<div class="r6-hero__text">
 						<div class="r6-hero__chips"></div>
-						<h1 class="r6-hero__title"><?php echo esc_html( get_the_title( $id ) ); ?></h1>
+						<div class="r6-hero__title" data-r6h1><?php echo esc_html( get_the_title( $id ) ); ?></div>
 						<?php if ( $desc ) : ?><p class="r6-hero__lead"><?php echo esc_html( $desc ); ?></p><?php endif; ?>
 					</div>
 				</div>
@@ -278,6 +278,8 @@ add_action(
 			var heroEl = $('[data-id="recipe-hero"]'), body = $('[data-id="recipe-body"]');
 			if (!heroEl || !body) return;
 			var frag = tpl.content.cloneNode(true);
+			/* 1.63.0: το H1 γράφεται εδώ — μέσα στο <template> θα το μετρούσαν διπλό όσοι διαβάζουν το HTML χωρίς JS */
+			var t0 = frag.querySelector('[data-r6h1]'); if (t0) { var h1 = document.createElement('h1'); h1.className = t0.className; h1.textContent = t0.textContent; t0.replaceWith(h1); }
 			var hero = frag.querySelector('.r6-hero'), bar = frag.querySelector('.r6-cookbar'), ask = frag.querySelector('.r6-ask'), thanks = frag.querySelector('.r6-thanks'), jump = frag.querySelector('.r6-jump');
 
 			/* Hero: διαδρομή, ετικέτες, ενέργειες μεταφέρονται (κρατούν τα δικά τους σενάρια) */

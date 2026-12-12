@@ -422,6 +422,8 @@
   `src/components/map/geo.ts`) και φορτώνει μόνο τα απαραίτητα ACF πεδία. Backup 1.11.2 υπάρχει.
 
 ## Εκκρεμότητες / επόμενα
+- **ellada-map 1.63.0 LIVE 12/12** (backups έως 1.62.3) — πρόταση 3 της αξιολόγησης 12/12: canonical στο /syntages/ (μόνο χωρίς query string), CollectionPage+ItemList(7)+BreadcrumbList στο /ethima/, ContactPage (+ContactPoint info@)+BreadcrumbList στην Επικοινωνία (`schema-lists.php`)·
+  συνταγή v6: ο τίτλος στο `<template id="r6-tpl">` είναι `<div data-r6h1>` και το JS τον κάνει `<h1>` (πριν το HTML είχε 2 H1). Έλεγχος από τον server: 1 H1 σε όλες, JSON-LD χωρίς λάθη· στον browser δεν ελέγχθηκε (CDN challenge).
 - **Γενική αξιολόγηση 12/12 (9,4/10, PDF `wp-embed/reports/axiologisi-site-2026-12-12.pdf`):** μετρήσεις μόνο από τον server — **το Hostinger CDN (hcdn) δίνει πλέον 403 «Checking your browser…» (JS challenge) στον browser του cloud** (Googlebot/facebookexternalhit/curl 200)· δεν παρακάμφθηκε, axe/LCP δεν μετρήθηκαν.
   Προτάσεις: 1) ο χρήστης να ελέγξει hPanel → CDN/Bot protection (αν το βλέπουν και επισκέπτες), 2) φωτογραφίες 745–750 + 141/142, 3) schema /ethima/ (CollectionPage+ItemList+Breadcrumb) + ContactPage + canonical /syntages/ + ένα H1 στο HTML συνταγής (τώρα 2, το JS κάνει 1), 4) έθιμα σε αναμονή, 5) ενημερώσεις plugins Hostinger/Novamira.
 - **Συνταγές 2ης παρτίδας σε ΠΡΟΧΕΙΡΟ (12/12, σαρωμένες σελίδες· πηγή κειμένων `wp-embed/content/xmas-2026/recipes-build-2.py`, IDs στο option `ellada_xmas_drafts_2026_12_12`):**

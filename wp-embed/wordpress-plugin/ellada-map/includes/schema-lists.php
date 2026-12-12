@@ -63,3 +63,110 @@ add_filter(
 	30,
 	2
 );
+
+/*
+ * 1.63.0 (αξιολόγηση 12/12): canonical στο /syntages/ (χωρίς φίλτρα· με φίλτρα είναι noindex),
+ * CollectionPage + ItemList + BreadcrumbList στο /ethima/, ContactPage + BreadcrumbList στην Επικοινωνία.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( is_admin() || ! is_post_type_archive( 'ellada_recipe' ) || ! empty( $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+		$url   = get_post_type_archive_link( 'ellada_recipe' );
+		$paged = (int) get_query_var( 'paged' );
+		if ( $paged > 1 ) {
+			$url = trailingslashit( $url ) . 'page/' . $paged . '/';
+		}
+		printf( "<link rel=\"canonical\" href=\"%s\">\n", esc_url( $url ) );
+	},
+	4
+);
+
+function ellada_schema_print( $graph ) {
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+}
+
+function ellada_schema_crumbs( $post ) {
+	return array(
+		'@type'           => 'BreadcrumbList',
+		'itemListElement' => array(
+			array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Αρχική', 'item' => home_url( '/' ) ),
+			array( '@type' => 'ListItem', 'position' => 2, 'name' => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ), 'item' => get_permalink( $post ) ),
+		),
+	);
+}
+
+add_action(
+	'wp_head',
+	function () {
+		if ( is_admin() || ! is_page() ) {
+			return;
+		}
+		$post = get_queried_object();
+		if ( ! $post ) {
+			return;
+		}
+		$url = get_permalink( $post );
+		if ( 'ethima' === $post->post_name && function_exists( 'ellada_customs_all' ) && function_exists( 'ellada_customs_v2' ) && ellada_customs_v2() ) {
+			$items = array();
+			foreach ( ellada_customs_all() as $i => $c ) {
+				$items[] = array(
+					'@type'    => 'ListItem',
+					'position' => $i + 1,
+					'url'      => ellada_customs_url( $c ),
+					'name'     => $c['title'] . ( $c['place'] ? ' (' . $c['place'] . ')' : '' ),
+				);
+			}
+			if ( ! $items ) {
+				return;
+			}
+			ellada_schema_print(
+				array(
+					array(
+						'@type'       => 'CollectionPage',
+						'@id'         => $url . '#page',
+						'url'         => $url,
+						'name'        => 'Ήθη & έθιμα',
+						'description' => 'Έθιμα των γιορτών από όλη την Ελλάδα, μαζί με τα πιάτα και τους τόπους τους.',
+						'inLanguage'  => 'el',
+						'mainEntity'  => array(
+							'@type'           => 'ItemList',
+							'name'            => 'Ήθη & έθιμα',
+							'numberOfItems'   => count( $items ),
+							'itemListElement' => $items,
+						),
+					),
+					ellada_schema_crumbs( $post ),
+				)
+			);
+		} elseif ( 'epikoinonia' === $post->post_name ) {
+			ellada_schema_print(
+				array(
+					array(
+						'@type'       => 'ContactPage',
+						'@id'         => $url . '#page',
+						'url'         => $url,
+						'name'        => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
+						'description' => 'Στείλτε μας μια συνταγή, έναν τόπο ή μια διόρθωση.',
+						'inLanguage'  => 'el',
+						'about'       => array(
+							'@type'        => 'Organization',
+							'name'         => 'Ελλάδα στο Πιάτο',
+							'url'          => home_url( '/' ),
+							'contactPoint' => array(
+								'@type'             => 'ContactPoint',
+								'contactType'       => 'customer support',
+								'email'             => 'info@elladastopiato.gr',
+								'availableLanguage' => 'el',
+							),
+						),
+					),
+					ellada_schema_crumbs( $post ),
+				)
+			);
+		}
+	},
+	20
+);
