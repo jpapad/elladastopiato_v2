@@ -81,6 +81,9 @@ function ellada_fv2_html() {
 		$explore .= $li( get_permalink( $guide ), 'Ταξιδιωτικός οδηγός' );
 	}
 	$explore .= $li( home_url( '/#xartis' ), 'Ο χάρτης' );
+	if ( function_exists( 'ellada_customs_v2' ) && ellada_customs_v2() && ellada_customs_page_url() ) {
+		$explore .= $li( ellada_customs_page_url(), 'Ήθη & έθιμα' );
+	}
 	foreach ( array( 'ellada_recipe' => 'Όλες οι συνταγές', 'ellada_collection' => 'Συλλογές' ) as $type => $label ) {
 		$u = post_type_exists( $type ) ? get_post_type_archive_link( $type ) : '';
 		if ( $u ) {
