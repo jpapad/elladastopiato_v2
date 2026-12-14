@@ -392,7 +392,7 @@ function ellada_spro_tag_item( array $it ) {
 		'story' => 'instagram',
 		'pin'   => 'pinterest',
 	);
-	$camp = ( ! empty( $it['recipe'] ) ? 'r' . (int) $it['recipe'] : $it['type'] ) . '-' . wp_date( 'Ymd', (int) $it['ts'] );
+	$camp = ( ! empty( $it['recipe'] ) && in_array( $it['type'], array( 'feat', 'recipe', 'evergreen', 'story' ), true ) ? 'r' . (int) $it['recipe'] : $it['type'] ) . '-' . wp_date( 'Ymd', (int) $it['ts'] );
 	$home = preg_quote( untrailingslashit( home_url() ), '#' );
 	foreach ( (array) $it['nets'] as $net => $n ) {
 		$s = $src[ $net ] ?? 'social';
@@ -537,7 +537,7 @@ function ellada_spro_camp_label( $c ) {
 	if ( isset( $map[ $c ] ) ) {
 		return $map[ $c ];
 	}
-	if ( preg_match( '/^(feast|fasting|produce)-(\d{8})$/', $c, $m ) ) {
+	if ( preg_match( '/^(feast|fasting|produce|evergreen)-(\d{8})$/', $c, $m ) ) {
 		$tp = ellada_sp_types();
 		return $tp[ $m[1] ][0] . ' · ' . (int) substr( $m[2], 6, 2 ) . '/' . (int) substr( $m[2], 4, 2 );
 	}
