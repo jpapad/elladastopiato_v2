@@ -17,7 +17,7 @@ const ELLADA_SOCIAL_NETS  = array( 'ig', 'story', 'fb' );
 
 /** Όλα τα «δίκτυα» μιας συνταγής: τα τρία βασικά + το carousel (social-plan.php). */
 function ellada_social_nets_all() {
-	return array_merge( ELLADA_SOCIAL_NETS, array( 'carousel' ) );
+	return array_merge( ELLADA_SOCIAL_NETS, array( 'carousel' ), function_exists( 'ellada_spro_pin_image' ) ? array( 'pin' ) : array() );
 }
 
 function ellada_social_net_label( $n ) {
@@ -26,6 +26,7 @@ function ellada_social_net_label( $n ) {
 		'ig'    => 'Instagram · post',
 		'story' => 'Instagram · story',
 		'fb'    => 'Facebook',
+		'pin'   => 'Pinterest',
 	);
 	return $l[ $n ] ?? $n;
 }
@@ -99,6 +100,9 @@ function ellada_social_tag( $s ) {
 
 /** Hashtags: site, πιάτο, τόπος, κατηγορία, διατροφή + σταθερά (χωρίς τόνους, όπως τα γράφουν οι περισσότεροι). */
 function ellada_social_hashtags( $c ) {
+	if ( function_exists( 'ellada_spro_hashtags' ) ) {
+		return ellada_spro_hashtags( $c ); // σετ από τις Ρυθμίσεις (social-pro.php)
+	}
 	$local = array(
 		'Κρήτη'        => '#κρητικηκουζινα',
 		'Ήπειρος'      => '#ηπειρωτικηκουζινα',
@@ -126,6 +130,9 @@ function ellada_social_hashtags( $c ) {
 
 /** Κείμενα ανά δίκτυο (πρότυπα στο ύφος του site). */
 function ellada_social_texts( $id ) {
+	if ( function_exists( 'ellada_spro_texts' ) ) {
+		return ellada_spro_texts( $id ); // πρότυπα από τις Ρυθμίσεις (social-pro.php)
+	}
 	$c     = ellada_social_ctx( $id );
 	$facts = array_filter(
 		array(
@@ -424,6 +431,9 @@ function ellada_social_build( $id, $reset_texts = false, $force_img = false ) {
 		}
 		$p['carousel'] = $cur;
 	}
+	if ( function_exists( 'ellada_spro_build_pin' ) ) {
+		$p['pin'] = ellada_spro_build_pin( $id, (array) ( $p['pin'] ?? array() ), $texts, $reset_texts, $force_img );
+	}
 	$p['built'] = time();
 	update_post_meta( $id, '_ellada_social', $p );
 	return $p;
@@ -616,7 +626,9 @@ function ellada_social_send( $id, $net ) {
 	$it  = $p[ $net ] ?? array();
 	$tg  = ellada_social_target();
 	$res = null;
-	if ( 'carousel' === $net && function_exists( 'ellada_sp_ig_publish' ) ) {
+	if ( 'pin' === $net ) {
+		$res = new WP_Error( 'pin', 'Η αυτόματη αποστολή στο Pinterest δεν είναι ακόμα διαθέσιμη· ανεβάστε το pin με το χέρι.' );
+	} elseif ( 'carousel' === $net && function_exists( 'ellada_sp_ig_publish' ) ) {
 		$res = ellada_sp_ig_publish( $tg, (array) ( $it['imgs'] ?? array() ), (string) ( $it['text'] ?? '' ) );
 	} elseif ( ! $tg ) {
 		$res = new WP_Error( 'conn', 'Δεν υπάρχει σύνδεση με Facebook/Instagram.' );
@@ -626,7 +638,7 @@ function ellada_social_send( $id, $net ) {
 			$tg['id'] . '/feed',
 			array(
 				'message'      => (string) ( $it['text'] ?? '' ),
-				'link'         => get_permalink( $id ),
+				'link'         => function_exists( 'ellada_spro_utm' ) ? ellada_spro_utm( get_permalink( $id ), 'facebook', 'syntagi-' . $id ) : get_permalink( $id ),
 				'access_token' => $tg['token'],
 			)
 		);
@@ -749,6 +761,9 @@ add_action(
 					if ( isset( $_POST['text'][ $n ] ) ) {
 						$p[ $n ]['text'] = sanitize_textarea_field( wp_unslash( $_POST['text'][ $n ] ) );
 					}
+				}
+				if ( isset( $_POST['pin_title'] ) ) {
+					$p['pin']['title'] = mb_substr( sanitize_text_field( wp_unslash( $_POST['pin_title'] ) ), 0, 100 );
 				}
 				update_post_meta( $id, '_ellada_social', $p );
 			}
@@ -916,11 +931,14 @@ function ellada_social_page() {
 			.esoc .esoc-pages label{display:flex;align-items:center;gap:10px;padding:8px 0}
 			.esoc .esoc-pages img{width:28px;height:28px;border-radius:50%}
 		</style>
-		<h1>Social <span style="font-weight:400;color:#58615E;font-size:14px">· έτοιμες αναρτήσεις για Instagram & Facebook</span></h1>
+		<h1>Social <span style="font-weight:400;color:#58615E;font-size:14px">· έτοιμες αναρτήσεις για Instagram, Facebook & Pinterest</span></h1>
 		<nav class="esoc-tabs">
 			<?php $pend = function_exists( 'ellada_sp_pending_count' ) ? ellada_sp_pending_count() : 0; ?>
 			<a href="<?php echo esc_url( $base . '&tab=programma' ); ?>" class="<?php echo 'programma' === $tab ? 'is-on' : ''; ?>">Πρόγραμμα<?php echo $pend ? ' <span class="esoc-new">' . (int) $pend . '</span>' : ''; ?></a>
-			<a href="<?php echo esc_url( $base ); ?>" class="<?php echo in_array( $tab, array( 'syndesi', 'programma' ), true ) ? '' : 'is-on'; ?>">Συνταγές</a>
+			<a href="<?php echo esc_url( $base . '&tab=imerologio' ); ?>" class="<?php echo 'imerologio' === $tab ? 'is-on' : ''; ?>">Ημερολόγιο</a>
+			<a href="<?php echo esc_url( $base ); ?>" class="<?php echo in_array( $tab, array( 'syndesi', 'programma', 'imerologio', 'statistika', 'rythmiseis' ), true ) ? '' : 'is-on'; ?>">Συνταγές</a>
+			<a href="<?php echo esc_url( $base . '&tab=statistika' ); ?>" class="<?php echo 'statistika' === $tab ? 'is-on' : ''; ?>">Στατιστικά</a>
+			<a href="<?php echo esc_url( $base . '&tab=rythmiseis' ); ?>" class="<?php echo 'rythmiseis' === $tab ? 'is-on' : ''; ?>">Ρυθμίσεις</a>
 			<a href="<?php echo esc_url( $base . '&tab=syndesi' ); ?>" class="<?php echo 'syndesi' === $tab ? 'is-on' : ''; ?>">Σύνδεση λογαριασμών</a>
 		</nav>
 		<?php if ( $esm ) : ?>
@@ -939,6 +957,12 @@ function ellada_social_page() {
 			ellada_social_page_conn();
 		} elseif ( 'programma' === $tab && function_exists( 'ellada_sp_page_plan' ) ) {
 			ellada_sp_page_plan( $tg );
+		} elseif ( 'imerologio' === $tab && function_exists( 'ellada_spro_page_calendar' ) ) {
+			ellada_spro_page_calendar();
+		} elseif ( 'statistika' === $tab && function_exists( 'ellada_spro_page_stats' ) ) {
+			ellada_spro_page_stats();
+		} elseif ( 'rythmiseis' === $tab && function_exists( 'ellada_spro_page_settings' ) ) {
+			ellada_spro_page_settings();
 		} elseif ( $rid ) {
 			ellada_social_page_recipe( $rid, $tg );
 		} else {
@@ -989,7 +1013,7 @@ function ellada_social_page_list() {
 		echo '<br>';
 		if ( $p ) {
 			foreach ( ellada_social_nets_all() as $n ) {
-				if ( 'carousel' === $n && empty( $p['carousel'] ) ) {
+				if ( in_array( $n, array( 'carousel', 'pin' ), true ) && empty( $p[ $n ] ) ) {
 					continue;
 				}
 				echo '<span class="esoc-note" style="display:inline">' . esc_html( ellada_social_net_label( $n ) ) . ':</span> ' . ellada_social_chip( $p[ $n ] ?? array() ) . ' '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -1011,7 +1035,7 @@ function ellada_social_page_recipe( $id, $tg ) {
 		return;
 	}
 	$p = ellada_social_get( $id );
-	if ( ! $p || empty( $p['ig']['img'] ) || ( function_exists( 'ellada_sp_carousel' ) && ! isset( $p['carousel']['imgs'] ) ) ) {
+	if ( ! $p || empty( $p['ig']['img'] ) || ( function_exists( 'ellada_sp_carousel' ) && ! isset( $p['carousel']['imgs'] ) ) || ( function_exists( 'ellada_spro_pin_image' ) && empty( $p['pin']['img'] ) ) ) {
 		$p = ellada_social_build( $id );
 	}
 	$name = $tg && $tg['ig_user'] ? $tg['ig_user'] : 'elladastopiato';
@@ -1085,6 +1109,9 @@ function ellada_social_page_recipe( $id, $tg ) {
 		<?php
 		if ( function_exists( 'ellada_sp_recipe_carousel' ) ) {
 			ellada_sp_recipe_carousel( $id, $p, $tg );
+		}
+		if ( function_exists( 'ellada_spro_recipe_pin' ) ) {
+			ellada_spro_recipe_pin( $id, $p );
 		}
 		?>
 		<input type="hidden" name="net" value="">

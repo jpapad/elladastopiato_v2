@@ -706,6 +706,7 @@ function ellada_sp_types() {
 		'recipe'  => array( 'Συνταγή', 19 ),
 		'produce' => array( 'Υλικά του μήνα', 13 ),
 		'story'   => array( 'Story', 11 ),
+		'evergreen' => array( 'Από το αρχείο', 12 ),
 	);
 }
 
@@ -845,8 +846,12 @@ function ellada_sp_make( $type, DateTimeImmutable $d, array $plan, $extra = null
 	$used  = ellada_sp_used( $plan );
 	$site  = home_url( '/' );
 
-	if ( 'feat' === $type || 'recipe' === $type || 'story' === $type ) {
-		if ( 'recipe' === $type ) {
+	if ( in_array( $type, array( 'feat', 'recipe', 'story', 'evergreen' ), true ) ) {
+		if ( 'evergreen' === $type ) {
+			$used[] = ellada_sp_feat_for( $d );
+			$used[] = ellada_sp_feat_for( $d->modify( '+7 days' ) );
+			$id     = $extra ? (int) $extra : ( function_exists( 'ellada_spro_evergreen_pick' ) ? ellada_spro_evergreen_pick( $d, $used ) : 0 );
+		} elseif ( 'recipe' === $type ) {
 			foreach ( $plan as $p ) {
 				if ( 'feat' === $p['type'] && wp_date( 'o-W', $p['ts'] ) === wp_date( 'o-W', $ts ) ) {
 					$used[] = (int) $p['recipe'];
@@ -893,6 +898,14 @@ function ellada_sp_make( $type, DateTimeImmutable $d, array $plan, $extra = null
 			$ig = '⭐ Η συνταγή της εβδομάδας' . "\n\n" . ellada_sp_carousel_text( $ig );
 			$fb = '⭐ Η συνταγή της εβδομάδας' . "\n\n" . $fb;
 			$im = ellada_sp_carousel( $id );
+		} elseif ( 'evergreen' === $type ) {
+			$head = function_exists( 'ellada_spro_set' ) ? (string) ellada_spro_set( 'tpl_ever' ) : '📚 Από το αρχείο μας';
+			$ig   = $head . "\n\n" . ellada_sp_carousel_text( $ig );
+			$fb   = $head . "\n\n" . $fb;
+			$im   = ellada_sp_carousel( $id );
+			if ( ! $im ) {
+				$im = array( $pk['ig']['img'] ?? ellada_social_image( $id, 'ig' ) );
+			}
 		} else {
 			$im = array( $pk['ig']['img'] ?? ellada_social_image( $id, 'ig' ) );
 		}
@@ -908,6 +921,12 @@ function ellada_sp_make( $type, DateTimeImmutable $d, array $plan, $extra = null
 				'mode' => 'link',
 			),
 		);
+		if ( function_exists( 'ellada_spro_plan_pin' ) ) {
+			$pin = ellada_spro_plan_pin( $id );
+			if ( $pin ) {
+				$it['nets']['pin'] = $pin;
+			}
+		}
 		return $it;
 	}
 
@@ -1069,7 +1088,7 @@ function ellada_sp_make( $type, DateTimeImmutable $d, array $plan, $extra = null
 }
 
 /** Συμπληρώνει το πρόγραμμα για τις επόμενες $days μέρες (όσα υπάρχουν μένουν όπως είναι). */
-function ellada_sp_refresh( $days = 14 ) {
+function ellada_sp_refresh( $days = 21 ) {
 	$plan  = ellada_sp_plan();
 	$today = new DateTimeImmutable( 'today', wp_timezone() );
 	$old   = $today->modify( '-30 days' )->getTimestamp();
@@ -1102,6 +1121,9 @@ function ellada_sp_refresh( $days = 14 ) {
 		if ( 7 === $dow ) {
 			$todo[] = array( 'story', null );
 		}
+		if ( 6 === $dow && ! $sat && ! $feasts ) {
+			$todo[] = array( 'evergreen', null );
+		}
 		foreach ( $feasts as $slug => $f ) {
 			$todo[] = array( 'feast', $f, $slug );
 		}
@@ -1113,7 +1135,7 @@ function ellada_sp_refresh( $days = 14 ) {
 			$it = ellada_sp_make( $t[0], $d, $plan, $t[1] );
 			if ( $it ) {
 				$it['key']    = $key;
-				$plan[ $key ] = $it;
+				$plan[ $key ] = function_exists( 'ellada_spro_tag_item' ) ? ellada_spro_tag_item( $it ) : $it;
 			}
 		}
 	}
@@ -1138,8 +1160,8 @@ function ellada_sp_send( $key ) {
 	$tg   = ellada_social_target();
 	$errs = array();
 	foreach ( $it['nets'] as $net => $n ) {
-		if ( ! empty( $it['sent'][ $net ] ) ) {
-			continue;
+		if ( ! empty( $it['sent'][ $net ] ) || 'pin' === $net ) {
+			continue; // το Pinterest ανεβαίνει με το χέρι
 		}
 		if ( 'fb' === $net ) {
 			$r = ellada_sp_fb_publish( $tg, $n['text'], $n['link'] ?? '', 'photo' === ( $n['mode'] ?? '' ) ? ( $n['imgs'][0] ?? '' ) : '' );
@@ -1257,17 +1279,17 @@ add_action(
 				$plan[ $key ]['done']   = time();
 				$plan[ $key ]['manual'] = 1;
 				$msg                    = 'Σημειώθηκε ως ανεβασμένη ✓';
-			} elseif ( 'swap' === $do && in_array( $it['type'], array( 'recipe', 'feat', 'story' ), true ) ) {
+			} elseif ( 'swap' === $do && in_array( $it['type'], array( 'recipe', 'feat', 'story', 'evergreen' ), true ) ) {
 				$d     = ( new DateTimeImmutable( '@' . $it['ts'] ) )->setTimezone( wp_timezone() );
 				$avoid = array_merge( ellada_sp_used( $plan ), (array) ( $it['tried'] ?? array() ), array( (int) $it['recipe'] ) );
-				$nid   = ellada_sp_pick_recipe( $d, $avoid );
+				$nid   = 'evergreen' === $it['type'] && function_exists( 'ellada_spro_evergreen_pick' ) ? ellada_spro_evergreen_pick( $d, $avoid ) : ellada_sp_pick_recipe( $d, $avoid );
 				if ( $nid && $nid !== (int) $it['recipe'] ) {
 					$new = ellada_sp_make( $it['type'], $d->setTime( 0, 0 ), $plan, $nid );
 					if ( $new ) {
 						$new['key']     = $key;
 						$new['ts']      = $it['ts'];
 						$new['tried']   = array_values( array_unique( array_merge( (array) ( $it['tried'] ?? array() ), array( (int) $it['recipe'] ) ) ) );
-						$plan[ $key ]   = $new;
+						$plan[ $key ]   = function_exists( 'ellada_spro_tag_item' ) ? ellada_spro_tag_item( $new ) : $new;
 						$msg            = 'Άλλαξε σε: ' . get_the_title( $nid );
 					}
 				} else {
@@ -1439,7 +1461,7 @@ function ellada_sp_page_plan( $tg ) {
 				<div class="esp-head">
 					<span class="esp-type"><?php echo esc_html( $it['label'] ); ?></span>
 					<?php echo ellada_sp_chip( $it ); // phpcs:ignore ?>
-					<span class="esoc-note"><?php echo esc_html( isset( $it['nets']['ig'] ) ? ( count( $imgs ) > 1 ? 'Instagram carousel · ' . count( $imgs ) . ' εικόνες' : 'Instagram post' ) : 'Instagram story' ); ?><?php echo isset( $it['nets']['fb'] ) ? ' + Facebook' : ''; ?></span>
+					<span class="esoc-note"><?php echo esc_html( isset( $it['nets']['ig'] ) ? ( count( $imgs ) > 1 ? 'Instagram carousel · ' . count( $imgs ) . ' εικόνες' : 'Instagram post' ) : 'Instagram story' ); ?><?php echo isset( $it['nets']['fb'] ) ? ' + Facebook' : ''; ?><?php echo isset( $it['nets']['pin'] ) ? ' + Pinterest' : ''; ?></span>
 				</div>
 				<?php if ( $it['title'] && $it['title'] !== $it['label'] ) : ?>
 					<p class="esp-title"><?php echo esc_html( $it['title'] ); ?><?php echo $it['recipe'] ? ' <a class="esoc-note" href="' . esc_url( get_permalink( $it['recipe'] ) ) . '" target="_blank" rel="noopener">↗</a>' : ''; ?></p>
@@ -1463,16 +1485,21 @@ function ellada_sp_page_plan( $tg ) {
 				$i = 0;
 				foreach ( $it['nets'] as $net => $n ) :
 					$tid = 'esp-' . $aid . '-' . $net;
-					$lbl = 'fb' === $net ? 'Κείμενο Facebook' : ( 'story' === $net ? 'Σύνδεσμος για το αυτοκόλλητο «Link»' : 'Λεζάντα Instagram' );
+					$lbl = 'fb' === $net ? 'Κείμενο Facebook' : ( 'story' === $net ? 'Σύνδεσμος για το αυτοκόλλητο «Link»' : ( 'pin' === $net ? 'Pinterest (1η γραμμή = τίτλος) · με το χέρι' : 'Λεζάντα Instagram' ) );
 					if ( $i++ ) {
 						echo '<details><summary>' . esc_html( $lbl ) . '</summary>';
 					} else {
 						echo '<label class="esoc-note" for="' . esc_attr( $tid ) . '"><b>' . esc_html( $lbl ) . '</b></label>';
 					}
 					?>
-					<textarea id="<?php echo esc_attr( $tid ); ?>" name="text[<?php echo esc_attr( $net ); ?>]" data-max="<?php echo 'fb' === $net ? 5000 : 2200; ?>" <?php echo 'story' === $net ? 'style="min-height:70px"' : ''; ?>><?php echo esc_textarea( $n['text'] ); ?></textarea>
+					<textarea id="<?php echo esc_attr( $tid ); ?>" name="text[<?php echo esc_attr( $net ); ?>]" data-max="<?php echo 'fb' === $net ? 5000 : ( 'pin' === $net ? 600 : 2200 ); ?>" <?php echo 'story' === $net ? 'style="min-height:70px"' : ''; ?>><?php echo esc_textarea( $n['text'] ); ?></textarea>
 					<div class="esoc-count"></div>
-					<div class="esoc-row"><button type="button" class="button" data-esoc-copy="<?php echo esc_attr( $tid ); ?>">Αντιγραφή</button></div>
+					<div class="esoc-row"><button type="button" class="button" data-esoc-copy="<?php echo esc_attr( $tid ); ?>">Αντιγραφή</button>
+					<?php if ( 'pin' === $net && ! empty( $n['imgs'][0] ) ) : ?>
+						<a class="button" href="<?php echo esc_url( $n['imgs'][0] ); ?>" download>Λήψη εικόνας pin</a>
+						<span class="esoc-note">Σύνδεσμος: <code><?php echo esc_html( $n['link'] ?? '' ); ?></code></span>
+					<?php endif; ?>
+					</div>
 					<?php
 					if ( $i > 1 ) {
 						echo '</details>';
@@ -1499,7 +1526,7 @@ function ellada_sp_page_plan( $tg ) {
 					if ( $tg && in_array( $st, array( 'approved', 'scheduled', 'error' ), true ) ) {
 						echo $form( 'send', 'Αποστολή τώρα', $k, 'button', 'Να ανέβει τώρα;' ); // phpcs:ignore
 					}
-					if ( in_array( $it['type'], array( 'recipe', 'feat', 'story' ), true ) && in_array( $st, array( 'proposed', 'approved' ), true ) ) {
+					if ( in_array( $it['type'], array( 'recipe', 'feat', 'story', 'evergreen' ), true ) && in_array( $st, array( 'proposed', 'approved' ), true ) ) {
 						echo $form( 'swap', '↻ Άλλη συνταγή', $k ); // phpcs:ignore
 					}
 					if ( in_array( $st, array( 'proposed', 'approved', 'scheduled', 'error' ), true ) ) {
